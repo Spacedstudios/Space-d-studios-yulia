@@ -134,6 +134,29 @@ header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;backgroun
 .svc.lead{grid-auto-flow:row dense;row-gap:14px}
 .svc.lead .btn{justify-self:start}
 .svc.lead h3{font-size:clamp(26px,3vw,36px)}
+
+/* Foundation package */
+.fnd{position:relative}
+.fnd-head{display:grid;gap:14px;max-width:760px;margin-bottom:34px}
+.fnd-head h2{font-size:clamp(32px,4.6vw,58px);line-height:1.05;font-weight:300;margin:0}
+.fnd-head h2 b{font-weight:700;color:var(--star)}
+.fnd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.fcard{position:relative;display:grid;align-content:start;gap:12px;padding:28px 24px;border-radius:22px;border:1px solid rgba(244,213,141,.35);background:radial-gradient(ellipse at 100% 0%,rgba(244,213,141,.1),transparent 60%),linear-gradient(180deg,rgba(20,23,58,.9),rgba(11,13,34,.9));min-width:0}
+.fno{font-family:var(--f-mono);font-size:14px;letter-spacing:.18em;color:var(--star)}
+.fcard h3{font-size:clamp(22px,2.2vw,28px);line-height:1.15;margin:0}
+.fcard p{color:var(--dim);font-size:16px;margin:0}
+.fcard ul{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:8px}
+.fcard li{font-size:15px;color:var(--ink)}
+.fcard li::before{content:"✦ ";color:var(--star)}
+.fnd-total{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;padding:22px 26px;border-radius:22px;border:1px solid var(--star);background:rgba(244,213,141,.08)}
+.fnd-total > div:first-child{display:grid;gap:4px;flex:1;min-width:200px}
+.fnd-total b{font-size:20px}
+.fnd-total span{color:var(--dim);font-size:15px}
+.fnd-price{font-family:var(--f-display);font-size:clamp(40px,5vw,60px);font-weight:700;color:var(--star);line-height:1}
+.fnd-next{margin:22px 0 0;color:var(--dim);font-size:17px;line-height:1.6}
+.fnd-next .label{display:inline-block;margin-right:12px}
+.fnd-next b{color:#78e3e8}
+@media (max-width:900px){.fnd-grid{grid-template-columns:1fr}}
 .foundation{display:grid;gap:8px;padding:16px;border-radius:14px;border:1px solid rgba(244,213,141,.35);background:rgba(244,213,141,.06)}
 .foundation b{font-family:var(--f-mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--star);font-weight:500}
 .foundation span::before{content:"✦ ";color:var(--star)}
@@ -574,10 +597,47 @@ img{max-width:100%}
     <div class="wrap">
       <span><b>1</b> business per trade, per town</span>
       <span>Built by hand · <b>never</b> a template</span>
-      <span>Every <b>Smart Website</b> includes a Google profile + your own jingle</span>
+      <span><b>$1,399</b> · Smart Website + Google profile + jingle</span>
       <span>A real person · <b>no</b> call center</span>
     </div>
   </div>
+
+  <!-- FOUNDATION -->
+  <section id="foundation" class="fnd">
+    <div class="wrap">
+      <div class="fnd-head">
+        <p class="label">The launch pad · everything you need to lift off</p>
+        <h2>Three big things. <b>One flat $1,399.</b></h2>
+        <p class="lede">Most companies sell these one at a time. We build all three together, so they look, sound and work like one business from day one.</p>
+      </div>
+      <div class="fnd-grid">
+        <article class="fcard">
+          <span class="fno">01</span>
+          <h3>A Custom <span class="smart">Smart</span> Website</h3>
+          <p>Built by hand for your business, never a template. It quotes, books or takes a deposit right on the page, and works for you while you sleep.</p>
+          <ul><li>Designed around your trade and your town</li><li>Built for phones first, with tap-to-call</li><li>Instant quotes, booking or deposits</li></ul>
+        </article>
+        <article class="fcard">
+          <span class="fno">02</span>
+          <h3>A professional Google Business Profile</h3>
+          <p>A complete audit first, then every step done right, so you show up when neighbors search for what you do.</p>
+          <ul><li>Full audit of your current listing</li><li>Categories, services, hours and service area</li><li>Photos, description and a review link that matches your website</li></ul>
+        </article>
+        <article class="fcard">
+          <span class="fno">03</span>
+          <h3>Your own custom jingle</h3>
+          <p>A studio-grade song that makes people remember your name, matched to your website and your social media.</p>
+          <ul><li>Written and produced for your business</li><li>Ready for your website, videos and socials</li><li>Yours to keep and use anywhere</li></ul>
+        </article>
+      </div>
+      <div class="fnd-total">
+        <div><b>All three, one flat price</b><span>Website, Google profile and jingle, built together.</span></div>
+        <div class="fnd-price">$1,399</div>
+        <a class="btn gold" href="#quote">Claim your foundation</a>
+      </div>
+      <p class="fnd-next"><span class="label">What's next</span>A solid foundation is what makes the next step pay off: <b>AI integration</b> and <b>automation</b> that answer, follow up and book for you.</p>
+    </div>
+  </section>
 
   <!-- SERVICES -->
   <section id="services">
@@ -602,7 +662,7 @@ img{max-width:100%}
             <li>Quote requests sent straight to your phone</li>
           </ul>
           <p class="foundation"><b>Your foundation includes</b><span>Custom Smart Website</span><span>Professional Google Business Profile</span><span>Studio-grade custom jingle</span></p>
-          <div class="price"><span class="smart">Smart</span> Websites starting at <b>$1,399</b></div>
+          <div class="price">Your whole foundation, one flat <b>$1,399</b></div>
           <a class="btn" href="#quote">Get a quote</a>
         </article>
         <p class="addon-label label">Once you're in orbit · add-ons</p>
