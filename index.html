@@ -527,6 +527,24 @@ footer .legal-links a:hover{color:var(--star)}
 .readline{position:fixed;left:0;right:0;top:0;height:3px;z-index:95;pointer-events:none}
 .readline i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#78e3e8,#f4d58d);box-shadow:0 0 10px rgba(244,213,141,.6)}
 @media (max-width:600px){.totop{width:46px;height:46px}}
+
+/* Space music button: round, matches the back-to-top button */
+.musicbtn{position:fixed;left:max(18px,calc(env(safe-area-inset-left,0px) + 14px));bottom:max(18px,calc(env(safe-area-inset-bottom,0px) + 14px));z-index:90;width:52px;height:52px;padding:0;border-radius:50%;border:1px solid var(--star);background:rgba(11,13,34,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--star);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 18px rgba(244,213,141,.25);transition:background .2s,box-shadow .3s}
+.musicbtn:hover{background:rgba(244,213,141,.18)}
+.musicbtn .disc{display:grid;place-items:center}
+.musicbtn .disc svg{width:22px;height:22px}
+.musicbtn .mlabel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.musicbtn .bars{display:none;gap:3px;align-items:flex-end;height:18px}
+.musicbtn .bars i{width:3px;border-radius:2px;background:var(--star);animation:mbar 1s ease-in-out infinite alternate}
+.musicbtn .bars i:nth-child(2){animation-delay:-.35s}.musicbtn .bars i:nth-child(3){animation-delay:-.7s}.musicbtn .bars i:nth-child(4){animation-delay:-.2s}
+@keyframes mbar{from{height:4px}to{height:18px}}
+.musicbtn.on .bars{display:flex}
+.musicbtn.on .note{display:none}
+.musicbtn.on{animation:mglow 2.4s ease-in-out infinite}
+@keyframes mglow{0%,100%{box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 14px rgba(244,213,141,.3)}50%{box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 30px rgba(244,213,141,.6)}}
+.musicbtn.nudge{animation:mnudge 1.6s ease-in-out infinite}
+@keyframes mnudge{0%,100%{box-shadow:0 0 0 0 rgba(244,213,141,.5)}50%{box-shadow:0 0 0 10px rgba(244,213,141,0)}}
+@media (max-width:600px){.musicbtn{width:46px;height:46px}}
 </style>
 <style>
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1053,6 +1071,7 @@ img{max-width:100%}
 
 <div class="readline" aria-hidden="true"><i id="readLine"></i></div>
 <button class="totop" id="toTop" type="button" aria-label="Back to top"><svg class="ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" class="ring-bg"/><circle cx="26" cy="26" r="24" class="ring-fg" id="toTopRing"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<button class="musicbtn" id="musicBtn" type="button" aria-pressed="false" aria-label="Play Space D space music"><span class="disc"><svg class="note" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18.5a2.5 2.5 0 1 1-2-2.45V5.5l11-2.5v11.95A2.5 2.5 0 1 1 16 12.5V7.1L9 8.7v9.8z"/></svg><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span><span class="mlabel">Space music</span></button>
 <footer>
   <div class="wrap">
     <div style="display:grid;gap:14px"><img src="logo.png" alt="Space D Studios" style="height:72px;width:auto;max-width:100%" loading="lazy">
@@ -1645,6 +1664,43 @@ if (reduce) document.querySelectorAll('svg.planet').forEach(function pauseSpin(s
   };
   addEventListener('scroll', on, {passive: true}); addEventListener('resize', on); on();
   b.addEventListener('click', () => scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}));
+})();
+
+/* Space music: keeps playing between pages (in the preview the shell plays it; on its own, the page resumes where it left off) */
+(() => {
+  const btn = document.getElementById('musicBtn'); if (!btn) return;
+  const lbl = btn.querySelector('.mlabel');
+  const show = on => { btn.classList.toggle('on', on); btn.classList.remove('nudge'); btn.setAttribute('aria-pressed', on); btn.setAttribute('aria-label', (on ? 'Pause' : 'Play') + ' Space D space music'); if (lbl) lbl.textContent = on ? 'Now playing' : 'Space music'; };
+  let mode = 'local', audio = null;
+  const KEY = 'sd-music';
+  const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify({ playing: audio && !audio.paused, t: audio ? audio.currentTime : 0 })); } catch(_) {} };
+  function local(){
+    if (audio) return audio;
+    audio = new Audio('into-orbit.mp3'); audio.loop = true; audio.volume = 0.55;
+    audio.addEventListener('play', () => { show(true); save(); }); audio.addEventListener('pause', () => { show(false); save(); });
+    addEventListener('pagehide', save); setInterval(() => { if (!audio.paused) save(); }, 2000);
+    return audio;
+  }
+  function toggle(){
+    if (mode === 'shell') { parent.postMessage({ type: 'sd-music', cmd: 'toggle' }, '*'); return; }
+    const a = local(); if (a.paused) a.play().catch(() => {}); else a.pause();
+  }
+  btn.addEventListener('click', toggle);
+  /* pause the space music while a jingle or tour video plays */
+  document.addEventListener('play', e => {
+    if (audio && e.target === audio) return;
+    if (mode === 'shell') parent.postMessage({ type: 'sd-music', cmd: 'pause' }, '*'); else if (audio) audio.pause();
+  }, true);
+  addEventListener('message', e => { const d = e.data; if (d && d.type === 'sd-music-state') { mode = 'shell'; show(!!d.playing); } });
+  if (window.parent !== window) { try { parent.postMessage({ type: 'sd-music', cmd: 'hello' }, '*'); } catch(_) {} }
+  setTimeout(() => {
+    if (mode === 'shell') return;
+    let st = null; try { st = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch(_) {}
+    if (st && st.playing) {
+      const a = local(); a.currentTime = st.t || 0;
+      a.play().catch(() => { btn.classList.add('nudge'); if (lbl) lbl.textContent = 'Tap to resume'; });
+    }
+  }, 350);
 })();
 </script>
 
