@@ -978,13 +978,14 @@ img{max-width:100%}
             <div class="fld"><label for="ph">Phone</label><input id="ph" name="ph" type="tel" autocomplete="tel"></div>
           </div>
           <div class="fld"><label for="em">Email</label><input id="em" name="em" type="email" autocomplete="email"></div>
+          <div class="fld"><label for="nt">Anything else we should know? <span style="color:var(--dim)">(optional)</span></label><textarea id="nt" name="nt" rows="3"></textarea></div>
         </div>
 
         <div class="step" data-step="4" hidden>
-          <h3>Your request is ready</h3>
-          <p class="hint">This preview can't send forms yet. Email these details to us and we'll take it from there.</p>
+          <h3 id="sentTitle">Your request is in 🚀</h3>
+          <p class="hint" id="sentHint">Thanks! We reply within one business day. Here's what you sent:</p>
           <div class="summary" id="summary"></div>
-          <div class="copyline"><code id="mail">reserve@spacedstudios.com</code><button class="btn" type="button" id="copyBtn">Copy email</button></div>
+          <div class="copyline" id="mailLine" hidden><code id="mail">reserve@spacedstudios.com</code><button class="btn" type="button" id="copyBtn">Copy email</button></div>
         </div>
 
         <p class="note qlegal" style="margin-top:14px">By sending, you agree to our <a href="terms.html" style="color:var(--ion)">Terms</a> and <a href="privacy.html" style="color:var(--ion)">Privacy Policy</a>.</p>
@@ -1393,7 +1394,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     cur = i; steps.forEach((s, k) => s.hidden = k !== i);
     dots.forEach((d, k) => d.classList.toggle('on', k <= Math.min(i, 3)));
     back.hidden = i === 0 || i === 4; next.hidden = i === 4;
-    next.textContent = i === 3 ? 'Review request →' : 'Continue →'; err.textContent = '';
+    next.textContent = i === 3 ? 'Send my request →' : 'Continue →'; err.textContent = '';
   }
   function check(i){
     if (i === 0 && !f.querySelector('[name=svc]:checked')) return 'Pick at least one service to continue.';
@@ -1404,13 +1405,40 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     }
     return '';
   }
-  f.addEventListener('submit', e => {
+  /* Sends the request to Jotform form 263377816875070 ("Launch My Quote") */
+  const JF = '263377816875070';
+  function sendToJotform(){
+    const fd = new FormData();
+    fd.append('formID', JF);
+    f.querySelectorAll('[name=svc]:checked').forEach(c => fd.append('q2_q2_checkbox0[]', c.value));
+    fd.append('q3_q3_textbox1', f.biz.value.trim());
+    fd.append('q4_q4_textbox2', f.trade.value.trim());
+    fd.append('q5_q5_textbox3', f.town.value.trim());
+    fd.append('q6_q6_radio4', (f.querySelector('[name=plan]:checked') || {}).value || 'Not sure yet');
+    fd.append('q7_q7_textbox5', f.nm.value.trim());
+    fd.append('q8_q8_textbox6', f.ph.value.trim());
+    fd.append('q9_q9_email7', f.em.value.trim());
+    fd.append('q10_q10_textarea8', f.nt.value.trim());
+    fd.append('simple_spc', JF + '-' + JF);
+    const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 12000));
+    return Promise.race([fetch('https://submit.jotform.com/submit/' + JF, { method: 'POST', mode: 'no-cors', body: fd }), timeout]);
+  }
+  let sending = false;
+  f.addEventListener('submit', async e => {
     e.preventDefault();
+    if (sending) return;
     const m = check(cur); if (m){ err.textContent = m; return; }
     if (cur === 3){
+      sending = true; next.disabled = true; next.textContent = 'Sending…';
+      let ok = true;
+      try { await sendToJotform(); } catch(_) { ok = false; }
+      sending = false; next.disabled = false;
+      document.getElementById('sentTitle').textContent = ok ? 'Your request is in 🚀' : "We couldn't send it just now";
+      document.getElementById('sentHint').textContent = ok ? "Thanks! We reply within one business day. Here's what you sent:" : "Your connection dropped. Email these details to us and we'll take it from there.";
+      document.getElementById('mailLine').hidden = ok;
       const svcs = [...f.querySelectorAll('[name=svc]:checked')].map(x => x.value).join(', ');
       const plan = (f.querySelector('[name=plan]:checked') || {}).value || 'Not sure yet';
-      const rows = [['Services', svcs], ['Business', f.biz.value], ['Trade', f.trade.value + ' · ' + f.town.value], ['Plan', plan], ['Name', f.nm.value], ['Reach me at', [f.ph.value, f.em.value].filter(Boolean).join(' · ')]];
+      const rows = [['Services', svcs], ['Business', f.biz.value], ['Trade', f.trade.value + ' · ' + f.town.value], ['Plan', plan], ['Name', f.nm.value], ['Reach me at', [f.ph.value, f.em.value].filter(Boolean).join(' · ')]]; if (f.nt.value.trim()) rows.push(['Notes', f.nt.value.trim()]);
       const s = document.getElementById('summary'); s.innerHTML = '';
       rows.forEach(([k, v]) => { const d = document.createElement('div'); const a = document.createElement('span'); a.textContent = k; const b = document.createElement('b'); b.textContent = v; d.append(a, b); s.append(d); });
     }
