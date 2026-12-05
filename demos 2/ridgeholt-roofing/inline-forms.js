@@ -1,1 +1,0 @@
-document.querySelectorAll('form.dispatch,form.bform').forEach(form=>form.addEventListener('submit',event=>event.preventDefault()));
