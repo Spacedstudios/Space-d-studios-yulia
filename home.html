@@ -1,0 +1,1710 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="sd-shell" content="1">
+<script>/* open pages inside the site shell so the music keeps playing */(function(){try{if(window.top===window&&!/[?&]noshell\b/.test(location.search)&&document.querySelector('meta[name="sd-shell"]')){var f=location.pathname.split('/').pop()||'home.html',a=location.hash.slice(1);location.replace('index.html#p='+encodeURIComponent(f)+(a?'&a='+encodeURIComponent(a):''));}}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Space D Studios · Home</title>
+<meta name="description" content="Launch your business into orbit with a Smart Website. A custom Smart Website, a professional Google Business Profile and your own jingle, for one flat $1,399.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Space D Studios">
+<meta property="og:title" content="Space D Studios · Launch your business into orbit">
+<meta property="og:description" content="A custom Smart Website, a professional Google Business Profile and your own jingle, for one flat $1,399.">
+<meta property="og:url" content="https://spacedstudios.github.io/Space-d-studios-yulia/">
+<meta property="og:image" content="https://spacedstudios.github.io/Space-d-studios-yulia/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://spacedstudios.github.io/Space-d-studios-yulia/share.jpg">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a deep-space ground with a live starfield; each service is an "orbit" section, labeled like mission control. */
+:root{
+  --void:#05060f;        /* page ground */
+  --deep:#0b0d22;        /* raised panels */
+  --hull:#14173a;        /* cards, inputs */
+  --line:rgba(170,180,255,.14);
+  --ink:#eceefe;         /* main text */
+  --dim:#9aa0c8;         /* secondary text */
+  --star:#f4d58d;        /* starlight gold: primary accent */
+  --ion:#78e3e8;         /* ion cyan: secondary accent */
+  --nova:#d977ff;        /* nebula magenta: used only in the sky */
+  --f-display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --wrap:1180px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--void);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:rgba(5,6,15,.92)}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,header,footer{position:relative;z-index:1}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ion);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--f-display);font-weight:500;letter-spacing:-.01em;text-wrap:balance;margin:0}
+p{margin:0}
+.label{font-family:var(--f-mono);font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--ion)}
+.lede{color:var(--dim);font-size:18px;max-width:58ch}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:14px 22px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;transition:border-color .2s,background .2s,transform .2s}
+.btn:hover{border-color:var(--star);transform:translateY(-1px)}
+.btn.gold{background:var(--star);color:#1a1405;border-color:var(--star);font-weight:500}
+.btn.gold:hover{background:#ffe3a3}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+section{padding-block:96px}
+.note{font-size:15px;color:var(--dim)}
+
+/* NAV */
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(5,6,15,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--f-display);font-weight:700;font-size:16px;letter-spacing:.14em}
+.brand img{display:block;height:52px;width:auto;max-width:none}
+@media (max-width:560px){.brand img{height:34px}}
+.nav .btn{white-space:nowrap}
+@media (max-width:420px){.nav .btn.gold{padding:10px 12px;font-size:11px;letter-spacing:.08em}.nav .row{gap:6px!important}}
+.brand span{color:var(--star)}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+.nav ul a{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--dim)}
+.nav ul a:hover{color:var(--ink)}
+.nav ul a[aria-current="page"]{color:var(--star)}
+.nav .btn{padding:10px 16px;font-size:12px}
+@media (max-width:900px){
+  .nav ul{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;padding:8px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));background:rgba(5,6,15,.97);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);box-shadow:0 20px 40px rgba(0,0,0,.5)}
+  .nav.open ul{display:flex}
+  .nav ul{background:#05060f}
+  .nav ul li{border-bottom:1px solid var(--line)}
+  .nav ul li:last-child{border-bottom:0}
+  .nav ul a{display:block;padding:16px 4px;font-size:15px}
+  .nav .menubtn{display:inline-grid}
+}
+.menubtn{display:none;place-items:center;width:42px;height:42px;flex:none;border-radius:12px;border:1px solid var(--line);background:rgba(11,13,34,.8);color:var(--ink);cursor:pointer;padding:0}
+.menubtn:hover,.nav.open .menubtn{border-color:var(--star)}
+.menubtn i{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;position:relative;transition:transform .25s,background .25s}
+.menubtn i::before,.menubtn i::after{content:"";position:absolute;left:0;width:18px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s}
+.menubtn i::before{top:-6px}.menubtn i::after{top:6px}
+.nav.open .menubtn i{background:transparent}
+.nav.open .menubtn i::before{transform:translateY(6px) rotate(45deg)}
+.nav.open .menubtn i::after{transform:translateY(-6px) rotate(-45deg)}
+@media (max-width:420px){.menubtn{width:38px;height:38px}.nav .brand img{width:96px;height:auto}.nav .wrap{gap:8px}.nav .ufo-toggle,.nav .navphone{width:38px;height:38px;min-width:0;padding:0!important;display:inline-grid;place-items:center}.nav .row{gap:5px!important}}
+@media (max-width:1180px){.nav ul{gap:18px}}
+
+@media (max-width:560px){.ufo-toggle span{display:none}.ufo-toggle{padding:10px 11px}}
+@media (max-width:1180px) and (min-width:561px){.ufo-toggle span{display:none}}
+
+/* HERO */
+.hero{padding-top:88px;padding-bottom:72px}
+.hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(44px,6.4vw,82px);line-height:1.02;font-weight:300}
+.hero h1 .h1sub{display:block;margin-top:14px;font-size:.5em;font-weight:500;letter-spacing:-.01em;color:var(--ink)}
+.hero h1 .h1sub .smart{-webkit-text-fill-color:var(--star)}
+.hero h1 b{font-weight:700;background:linear-gradient(100deg,var(--star),#fff3cf 45%,var(--ion));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lede{margin-top:24px}
+.hero .row{margin-top:32px}
+.coords{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;font-size:16px;color:var(--dim)}
+.coords .reply{font-weight:700;color:var(--ink)}
+.coords .reply i{font-style:normal;color:var(--star)}
+.coords .geo{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;opacity:.75}
+.coords i{font-style:normal;color:var(--star)}
+.orbit-art{position:relative;aspect-ratio:1;max-width:460px;width:100%;justify-self:center}
+.orbit-art .ring{position:absolute;inset:0;border:1px solid var(--line);border-radius:50%}
+.orbit-art .ring:nth-child(2){inset:14%}
+.orbit-art .ring:nth-child(3){inset:30%}
+.orbit-art .core{position:absolute;inset:40%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6d8,var(--star) 35%,#b5762c 75%,#3a1d06);box-shadow:0 0 60px rgba(244,213,141,.45),0 0 140px rgba(244,213,141,.18)}
+.orbit-art .spin{position:absolute;inset:0;animation:spin 40s linear infinite}
+.orbit-art .spin.s2{inset:14%;animation-duration:26s;animation-direction:reverse}
+.orbit-art .spin.s3{inset:30%;animation-duration:16s}
+.orbit-art .moon{position:absolute;top:-7px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ion);box-shadow:0 0 18px var(--ion)}
+.orbit-art .s2 .moon{background:var(--nova);box-shadow:0 0 18px var(--nova);width:10px;height:10px;margin-left:-5px;top:-5px}
+.orbit-art .s3 .moon{background:#fff;box-shadow:0 0 14px #fff;width:8px;height:8px;margin-left:-4px;top:-4px}
+.orbit-art .tag{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--ink);background:rgba(11,13,34,.85);border:1px solid var(--line);padding:7px 12px;border-radius:999px;white-space:nowrap;transition:border-color .2s,transform .2s}
+.orbit-art .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+.orbit-art .tag:hover{border-color:var(--c);transform:translateY(-2px)}
+@media (max-width:520px){.orbit-art .tag{font-size:10px;padding:5px 9px;letter-spacing:.08em}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:900px){.hero .grid{grid-template-columns:1fr}.orbit-art{max-width:320px}}
+
+/* TRUST STRIP */
+.strip{border-block:1px solid var(--line);background:rgba(11,13,34,.55);padding-block:22px}
+.strip .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;font-family:var(--f-mono);font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.strip b{color:var(--star);font-weight:500}
+
+/* SERVICES */
+.sec-head{display:grid;gap:18px;max-width:760px;margin-bottom:48px}
+.sec-head h2{font-size:clamp(30px,4.2vw,52px);line-height:1.08;font-weight:300}
+.sec-head h2 b{font-weight:700;color:var(--star)}
+.services{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.svc{grid-column:span 2;position:relative;display:flex;flex-direction:column;gap:14px;padding:28px;border-radius:22px;background:linear-gradient(180deg,rgba(20,23,58,.85),rgba(11,13,34,.85));border:1px solid var(--line);overflow:hidden;min-width:0}
+.svc.wide{grid-column:span 3}
+.svc.lead{grid-column:1 / -1;display:grid;grid-template-columns:1.2fr 1fr;column-gap:40px;align-items:start;border-color:rgba(244,213,141,.45);background:radial-gradient(ellipse at 100% 0%,rgba(244,213,141,.1),transparent 55%),linear-gradient(180deg,rgba(20,23,58,.9),rgba(11,13,34,.9))}
+.svc.lead > *{grid-column:1}
+.svc.lead ul,.svc.lead .foundation,.svc.lead .price,.svc.lead .btn{grid-column:2}
+.svc.lead{grid-auto-flow:row dense;row-gap:14px}
+.svc.lead .btn{justify-self:start}
+.svc.lead h3{font-size:clamp(26px,3vw,36px)}
+
+/* Foundation package */
+.fnd{position:relative}
+.fnd-head{display:grid;gap:14px;max-width:760px;margin-bottom:34px}
+.fnd-head h2{font-size:clamp(32px,4.6vw,58px);line-height:1.05;font-weight:300;margin:0}
+.fnd-head h2 b{font-weight:700;color:var(--star)}
+.fnd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.fcard{position:relative;display:grid;align-content:start;gap:12px;padding:28px 24px;border-radius:22px;border:1px solid rgba(244,213,141,.35);background:radial-gradient(ellipse at 100% 0%,rgba(244,213,141,.1),transparent 60%),linear-gradient(180deg,rgba(20,23,58,.9),rgba(11,13,34,.9));min-width:0}
+.fno{font-family:var(--f-mono);font-size:14px;letter-spacing:.18em;color:var(--star)}
+.fcard h3{font-size:clamp(22px,2.2vw,28px);line-height:1.15;margin:0}
+.fcard p{color:var(--dim);font-size:16px;margin:0}
+.fcard ul{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:8px}
+.fcard li{font-size:15px;color:var(--ink)}
+.fcard li::before{content:"✦ ";color:var(--star)}
+.fnd-total{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;padding:22px 26px;border-radius:22px;border:1px solid var(--star);background:rgba(244,213,141,.08)}
+.fnd-total > div:first-child{display:grid;gap:4px;flex:1;min-width:200px}
+.fnd-total b{font-size:20px}
+.fnd-total span{color:var(--dim);font-size:15px}
+.fnd-price{font-family:var(--f-display);font-size:clamp(40px,5vw,60px);font-weight:700;color:var(--star);line-height:1}
+.fnd-next{margin:22px 0 0;color:var(--dim);font-size:17px;line-height:1.6}
+.fnd-next .label{display:inline-block;margin-right:12px}
+.fnd-next b{color:#78e3e8}
+@media (max-width:900px){.fnd-grid{grid-template-columns:1fr}}
+.foundation{display:grid;gap:8px;padding:16px;border-radius:14px;border:1px solid rgba(244,213,141,.35);background:rgba(244,213,141,.06)}
+.foundation b{font-family:var(--f-mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--star);font-weight:500}
+.foundation span::before{content:"✦ ";color:var(--star)}
+.addon-label{grid-column:1 / -1;margin-top:18px}
+.svc .planet{width:72px;height:72px;flex:none;overflow:visible;filter:drop-shadow(0 0 14px var(--glow));margin:-6px 0 -4px -6px;transition:transform .6s}
+.svc .planet.saturn{width:104px}
+.svc:hover .planet{transform:rotate(-6deg) scale(1.06)}
+.svc h3{font-size:21px;line-height:1.25}
+.svc .sub{font-family:var(--f-mono);font-size:12px;color:var(--ion);letter-spacing:.06em}
+.svc p{color:var(--dim)}
+.svc ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:14.5px}
+.svc li{display:flex;gap:10px}
+.svc li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;border-radius:50%;background:var(--star);box-shadow:0 0 8px var(--star)}
+.svc .price{margin-top:auto;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--dim);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}
+.svc .price b{font-family:var(--f-display);font-size:24px;font-weight:500;color:var(--ink)}
+.svc .callout{border-left:2px solid var(--star);padding:4px 0 4px 14px;font-size:14px;color:var(--dim)}
+.svc .callout strong{display:block;color:var(--star);font-weight:600}
+.svc .orbitno{position:absolute;top:24px;right:24px;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;color:var(--dim)}
+@media (max-width:980px){.services{grid-template-columns:1fr 1fr}.svc,.svc.wide{grid-column:span 1}.svc.lead{grid-column:1 / -1;display:flex}}
+@media (max-width:640px){.services{grid-template-columns:1fr}}
+
+/* BEFORE / AFTER */
+.ba{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;max-width:100%;user-select:none;background:#000;-webkit-user-drag:none}
+.ba img{pointer-events:none}
+.ba .pane{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ba .after{clip-path:inset(0 0 0 var(--cut,50%))}
+.old{background:#fff8c4 repeating-linear-gradient(45deg,#fff8c4 0 14px,#fff3a0 14px 28px);font-family:"Comic Sans MS","Chalkboard SE","Comic Neue",cursive;color:#000}
+.old .top{background:#c00;color:#ff0;font-size:clamp(18px,3.4vw,42px);font-weight:700;text-align:center;padding:2.2% 0;text-shadow:3px 3px 0 #000}
+.old .links{background:#060;color:#fff;text-align:center;padding:1% 0;font-size:clamp(10px,1.4vw,16px)}
+.old .links u{color:#9ff;margin:0 2%}
+.old .body{display:grid;grid-template-columns:28% 1fr;gap:2%;padding:2%;font-family:"Times New Roman",serif;font-size:clamp(8px,1.1vw,13px)}
+.old .side{background:#cfc;border:3px ridge #393;padding:6%;display:grid;gap:6px;color:#00e;text-decoration:underline}
+.old .main{background:#fff;border:3px ridge #c00;padding:3%}
+.old .main h4{margin:0 0 6px;color:#c00;font-family:"Comic Sans MS",cursive;font-size:1.6em}
+.old .counter{margin-top:8px;background:#000;color:#0f0;display:inline-block;padding:2px 6px;font-family:monospace}
+.new{background:radial-gradient(ellipse at 70% 20%,rgba(120,227,232,.18),transparent 60%),radial-gradient(ellipse at 20% 90%,rgba(217,119,255,.18),transparent 55%),linear-gradient(180deg,#0c1030,#05060f)}
+.new .nnav{display:flex;justify-content:space-between;align-items:center;padding:2.4% 4%;font-family:var(--f-mono);font-size:clamp(8px,1vw,12px);color:var(--dim);letter-spacing:.12em}
+.new .nnav b{font-family:var(--f-display);color:var(--ink);letter-spacing:.08em;font-size:clamp(10px,1.3vw,15px)}
+.new .nnav .pill{border:1px solid var(--star);color:var(--star);padding:.6em 1.2em;border-radius:999px}
+.new .nhero{display:grid;grid-template-columns:1.2fr 1fr;gap:4%;padding:3% 4%;align-items:center}
+.new .nhero h4{margin:0;font-family:var(--f-display);font-weight:500;font-size:clamp(16px,3vw,38px);line-height:1.1;color:var(--ink)}
+.new .nhero p{margin-top:3%;color:var(--dim);font-size:clamp(8px,1.1vw,14px)}
+.new .est{background:rgba(20,23,58,.9);border:1px solid rgba(244,213,141,.4);border-radius:14px;padding:6%;font-size:clamp(8px,1.1vw,14px);color:var(--dim);display:grid;gap:8px}
+.new .est .t{font-family:var(--f-display);color:var(--ink);font-size:clamp(10px,1.4vw,18px)}
+.new .est .r{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:8px}
+.new .est .r b{color:var(--star);font-family:var(--f-display);font-weight:500;font-size:1.4em}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:2px;margin-left:-1px;background:var(--star);box-shadow:0 0 16px var(--star);pointer-events:none}
+.ba .handle::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:var(--star);color:#1a1405;display:grid;place-items:center;font-weight:700;font-size:16px}
+.ba .tagb{position:absolute;bottom:14px;font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;padding:6px 10px;border-radius:6px}
+.ba .tagb.l{left:14px;background:#fff;color:#000}
+.ba .tagb.r{right:14px;background:var(--star);color:#1a1405}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-top:18px}
+
+/* SPLIT DEMOS */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.split.flip > :first-child{order:2}
+.split h2{font-size:clamp(30px,4vw,50px);line-height:1.08;font-weight:300}
+.split h2 b{font-weight:700;color:var(--star)}
+.split .copy{display:grid;gap:22px;min-width:0}
+.split .copy .row{margin-top:6px}
+@media (max-width:900px){.split{grid-template-columns:1fr;gap:36px}.split.flip > :first-child{order:0}}
+.panel{background:rgba(11,13,34,.88);border:1px solid var(--line);border-radius:22px;padding:24px;min-width:0}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.panel-head .who{display:flex;align-items:center;gap:10px;font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:#5be38a;box-shadow:0 0 10px #5be38a}
+
+/* timeline */
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:64px 18px 1fr;gap:8px;padding:12px 0;transition:opacity .5s}
+.tl .tm{font-family:var(--f-mono);font-size:12px;color:var(--dim);padding-top:2px}
+.tl .pt{position:relative}
+.tl .pt::before{content:"";position:absolute;left:4px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--star);box-shadow:0 0 10px var(--star)}
+.tl .pt::after{content:"";position:absolute;left:8px;top:20px;bottom:-18px;width:2px;background:var(--line)}
+.tl li:last-child .pt::after{display:none}
+.tl b{display:block;font-weight:600}
+.tl small{color:var(--dim);font-size:13.5px}
+.tl.playing li{opacity:.22}
+.tl.playing li.on{opacity:1}
+.tally{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin-top:8px;padding-top:14px;color:var(--dim);font-size:14px}
+.tally b{font-family:var(--f-display);color:var(--star);font-weight:500;font-size:22px}
+
+/* jingle */
+.lyrics{display:grid;gap:10px;padding:18px 0 22px}
+.lyrics p{font-family:var(--f-display);font-weight:300;font-size:clamp(17px,2vw,22px);line-height:1.35;transition:color .3s,text-shadow .3s;color:var(--dim)}
+.lyrics p.hot{color:var(--ink);text-shadow:0 0 18px rgba(244,213,141,.6)}
+.lyrics p:nth-child(odd){font-style:italic}
+.player{display:flex;align-items:center;gap:16px;border-top:1px solid var(--line);padding-top:18px}
+.play{width:56px;height:56px;border-radius:50%;border:0;background:var(--star);color:#1a1405;display:grid;place-items:center;cursor:pointer;flex:none;box-shadow:0 0 30px rgba(244,213,141,.35)}
+.wave{flex:1;display:flex;align-items:center;gap:3px;height:40px;min-width:0}
+.wave i{flex:1;background:var(--ion);opacity:.45;border-radius:2px;height:20%;transition:height .12s}
+.track{display:grid;gap:6px;padding:18px 0 22px}
+.track .ttl{font-family:var(--f-display);font-size:clamp(22px,2.6vw,30px);font-weight:500;color:var(--ink)}
+.player .jtime{font-family:var(--f-mono);font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
+.skip{display:inline-flex;align-items:center;gap:3px;flex:none;height:44px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-family:var(--f-mono);font-size:11px;cursor:pointer;transition:border-color .2s,box-shadow .3s}
+.skip:hover,.skip:focus-visible{border-color:var(--star);box-shadow:0 0 18px rgba(244,213,141,.4)}
+.seekrow{display:flex;align-items:center;gap:12px;margin-top:14px}
+#sdSeek{flex:1;min-width:0;-webkit-appearance:none;appearance:none;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--star) var(--p,0%),var(--line) var(--p,0%));cursor:pointer}
+#sdSeek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--star);box-shadow:0 0 12px var(--star);border:0}
+#sdSeek::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--star);border:0}
+@media (max-width:480px){.player{gap:8px}.skip{padding:0 8px}.player .jtime{display:none}}
+.uses{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.uses div b{display:block;color:var(--star);font-weight:600;margin-bottom:2px}
+.uses div{color:var(--dim);font-size:15px}
+
+/* ranking */
+.search{display:flex;align-items:center;gap:10px;background:var(--hull);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:14px}
+.rank-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);font-family:var(--f-mono);padding:14px 2px 6px}
+.rank-meta b{color:var(--ion);font-weight:500}
+.ranks{position:relative;list-style:none;margin:0;padding:0;height:calc(6 * 52px)}
+.ranks li{position:absolute;left:0;right:0;height:46px;display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:10px;padding:0 14px;border-radius:12px;transition:top .7s cubic-bezier(.6,.1,.2,1),background .4s,border-color .4s;border:1px solid transparent;font-size:14.5px}
+.ranks li .n{font-family:var(--f-mono);color:var(--dim);font-size:12px}
+.ranks li .s{font-family:var(--f-mono);font-size:12px;color:var(--dim);white-space:nowrap}
+.ranks li .s em{font-style:normal;color:var(--star)}
+.ranks li .nm{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:560px){
+  .ranks{height:calc(6 * 64px)}
+  .ranks li{height:58px;grid-template-columns:24px minmax(0,1fr);grid-template-rows:auto auto;row-gap:2px;column-gap:10px;align-content:center}
+  .ranks li .n{grid-row:1 / span 2}
+  .ranks li .s{grid-column:2;font-size:11.5px}
+}
+.ranks li.me{background:rgba(244,213,141,.1);border-color:rgba(244,213,141,.55);font-weight:700}
+
+/* social */
+.post{max-width:420px;margin:0 auto;background:#0f1230;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.post .ph{display:flex;align-items:center;gap:10px;padding:14px 16px}
+.post .av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--star),var(--ion));color:#1a1405;display:grid;place-items:center;font-weight:700;font-size:13px}
+.post .ph small{display:block;color:var(--dim);font-size:12px}
+.post .img{display:block;width:100%;aspect-ratio:4/3;max-width:100%;object-fit:cover}
+.post .cta{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
+.post .cta span{background:var(--star);color:#1a1405;border-radius:999px;padding:6px 12px;font-size:12px}
+.post .stats{display:flex;gap:18px;padding:12px 16px 4px;font-family:var(--f-mono);font-size:13px;color:var(--dim)}
+.post .stats b{color:var(--ink);font-weight:500}
+.post .cap{padding:6px 16px 16px;font-size:14px;color:var(--dim)}
+.post .cap strong{color:var(--ink)}
+.post .reply{margin-top:8px;padding-left:14px;border-left:2px solid var(--line)}
+
+/* PLANS */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.plan{display:flex;flex-direction:column;gap:16px;padding:30px;border-radius:22px;border:1px solid var(--line);background:rgba(11,13,34,.85);min-width:0}
+.plan.pick{border-color:rgba(244,213,141,.6);background:linear-gradient(180deg,rgba(244,213,141,.09),rgba(11,13,34,.9));box-shadow:0 0 60px rgba(244,213,141,.08)}
+.plan .badge{align-self:flex-start;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--star);color:#1a1405}
+.plan h3{font-size:26px;font-weight:700;letter-spacing:.02em}
+.plan .amt{font-family:var(--f-display);font-size:40px;font-weight:300;line-height:1}
+.plan .amt small{font-family:var(--f-body);font-size:14px;color:var(--dim);margin-left:6px}
+.plan .for{color:var(--dim);font-size:15px}
+.feat{list-style:none;padding:0;margin:0;display:grid;gap:9px;font-size:14.5px}
+.feat li{display:grid;grid-template-columns:18px 1fr;gap:10px;align-items:start}
+.feat li::before{content:"✦";color:var(--star);font-size:12px;line-height:1.9}
+.feat li.off{color:rgba(154,160,200,.45);text-decoration:line-through;text-decoration-color:rgba(154,160,200,.3)}
+.feat li.off::before{content:"·";color:rgba(154,160,200,.45)}
+.plan .btn{margin-top:auto;justify-content:center}
+@media (max-width:980px){.plans{grid-template-columns:1fr}}
+
+/* Christmas lights flagship */
+.xmas{position:relative;margin-top:8px;padding:104px clamp(18px,4vw,48px) clamp(24px,4vw,48px);border-radius:28px;border:1px solid rgba(244,213,141,.4);background:radial-gradient(ellipse at 15% 0%,rgba(214,60,60,.16),transparent 55%),radial-gradient(ellipse at 90% 100%,rgba(60,190,110,.14),transparent 55%),linear-gradient(180deg,rgba(20,23,58,.92),rgba(9,11,30,.92));box-shadow:0 0 80px rgba(244,213,141,.08);overflow:hidden}
+.xlights{position:absolute;left:0;right:0;top:0;height:92px;pointer-events:none;overflow:hidden}
+.xlights svg{display:block;overflow:visible}
+.xlights .xb{animation:xsway ease-in-out infinite alternate}
+.xlights .halo{opacity:.55;animation:xhalo ease-in-out infinite}
+.xlights .glass{animation:xglass ease-in-out infinite}
+@keyframes xsway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@keyframes xhalo{0%,100%{opacity:.6}45%{opacity:.18}55%{opacity:.75}}
+@keyframes xglass{0%,100%{filter:brightness(1.15) saturate(1.1)}45%{filter:brightness(.7)}55%{filter:brightness(1.3)}}
+.xsnow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.xlights{z-index:2}
+.xgrid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.xshot{display:block;border-radius:16px;overflow:hidden;border:1px solid rgba(244,213,141,.35);background:#0b0d22;box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 50px rgba(244,213,141,.12);transition:transform .3s}
+.xshot:hover{transform:translateY(-4px)}
+.xshot img{display:block;width:100%;aspect-ratio:447/310;object-fit:cover;object-position:top}
+.xshot .url{display:block;padding:8px 12px;font-family:var(--f-mono);font-size:12px;color:var(--dim);background:rgba(5,6,15,.9);border-bottom:1px solid var(--line)}
+.xshot .url::before{content:"● ● ●  ";letter-spacing:-.1em;color:rgba(154,160,200,.4)}
+.xcopy{min-width:0;display:grid;gap:16px}
+.xlabel{color:#f4d58d}
+.xcopy h3{font-size:clamp(32px,4.4vw,56px);line-height:1.04;font-weight:500;margin:0}
+.xcopy h3 span{display:block;font-weight:700;background:linear-gradient(90deg,#ff6b6b,#f4d58d 50%,#6ee7a0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.xlede{color:var(--dim);font-size:17px;margin:0}
+.xfeat{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.xfeat li{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);color:var(--dim);font-size:14.5px;min-width:0}
+.xfeat b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.xbtns{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+@media (max-width:860px){.xgrid{grid-template-columns:1fr}.xfeat{grid-template-columns:1fr}}
+.work{padding:18px}
+.work .shot{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0b0d22;transition:transform .3s,border-color .3s}
+.work .shot:hover{transform:translateY(-3px);border-color:rgba(244,213,141,.5)}
+.work .shot img{display:block;width:100%;aspect-ratio:447/310;max-width:100%;object-fit:cover;object-position:top}
+.work .shot .url{display:block;padding:7px 12px;font-family:var(--f-mono);font-size:11px;color:var(--dim);background:rgba(5,6,15,.9);border-bottom:1px solid var(--line)}
+.work .shot .url::before{content:"● ● ●  ";letter-spacing:-.1em;color:rgba(154,160,200,.4)}
+.work .wt{font-size:20px;font-weight:500}
+.est-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;padding:36px}
+@media (max-width:900px){.est-grid{grid-template-columns:1fr;padding:22px}}
+.stepper{display:flex;align-items:center;gap:22px}
+.round{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--hull);color:var(--ink);font-size:24px;cursor:pointer}
+.round:hover{border-color:var(--star)}
+.stepper output{font-family:var(--f-display);font-size:48px;font-weight:300;min-width:2ch;text-align:center;font-variant-numeric:tabular-nums}
+.chips button{font:inherit;font-size:14px;color:var(--ink);background:var(--hull);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.chips button[aria-pressed="true"]{border-color:var(--star);background:rgba(244,213,141,.12);color:var(--star)}
+.readout{display:grid;gap:16px;align-content:start;background:var(--hull);border:1px solid rgba(244,213,141,.3);border-radius:18px;padding:26px;min-width:0}
+.bigprice{font-family:var(--f-display);font-size:clamp(40px,5vw,60px);font-weight:300;color:var(--star);line-height:1;font-variant-numeric:tabular-nums}
+.care{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.care{grid-template-columns:1fr}}
+.care-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.faq{padding:8px 24px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:last-child{border-bottom:0}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--star);font-size:22px;line-height:1;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--dim);padding-bottom:18px;max-width:62ch}
+
+/* WHY */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.why div{border-top:1px solid var(--line);padding-top:22px;display:grid;gap:10px}
+.why h3{font-size:19px}
+.why p{color:var(--dim)}
+@media (max-width:820px){.why{grid-template-columns:1fr}}
+
+/* QUOTE */
+.quote{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+@media (max-width:900px){.quote{grid-template-columns:1fr}}
+.steps{display:flex;gap:6px;margin-bottom:24px}
+.steps i{flex:1;height:3px;border-radius:2px;background:var(--line)}
+.steps i.on{background:var(--star);box-shadow:0 0 8px var(--star)}
+.form h3{font-size:22px;margin-bottom:6px}
+.form .hint{color:var(--dim);font-size:14px;margin-bottom:18px}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--hull);cursor:pointer;transition:border-color .2s,background .2s}
+.opt:hover{border-color:rgba(244,213,141,.5)}
+.opt input{margin:3px 0 0;accent-color:var(--star);width:18px;height:18px}
+.opt b{display:block;font-weight:600}
+.opt span{color:var(--dim);font-size:13.5px}
+.opt:has(input:checked){border-color:var(--star);background:rgba(244,213,141,.08)}
+.opt.found{padding:18px}
+.opt.found b{font-size:18px;color:var(--star)}
+.opt .flist{display:grid;gap:6px;margin-top:8px}
+.opt .flist em{font-style:normal;color:var(--ink);font-size:15px}
+.opt .flist .smart{font-size:inherit;color:var(--star);font-weight:700}
+.addon-hint{margin-top:18px;text-transform:uppercase;letter-spacing:.14em;font-size:13px;color:#78e3e8}
+.fld{display:grid;gap:6px;margin-bottom:14px}
+.fld label{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.fld input,.fld select,.fld textarea{font:inherit;color:var(--ink);background:var(--hull);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--ion)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:520px){.two{grid-template-columns:1fr}}
+.form-nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+.err{color:#ff9d9d;font-size:14px;min-height:20px;margin-top:10px}
+.summary{display:grid;gap:8px;background:var(--hull);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:14.5px;margin:14px 0}
+.summary div{display:flex;justify-content:space-between;gap:16px}
+.summary span{color:var(--dim)}
+.copyline{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-family:var(--f-mono);font-size:14px}
+.copyline code{background:var(--hull);border:1px solid var(--line);padding:8px 12px;border-radius:10px;user-select:all}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line);background:rgba(5,6,15,.85);padding-block:48px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:flex-end}
+footer .tagline{font-family:var(--f-display);font-weight:300;font-size:clamp(20px,2.6vw,30px);max-width:22ch;line-height:1.2}
+footer .tagline b{color:var(--star);font-weight:700}
+footer .meta{font-family:var(--f-mono);font-size:12px;color:var(--dim);display:grid;gap:6px;text-align:right}
+@media (max-width:640px){footer .meta{text-align:left}}
+
+
+/* WELCOME POP-UP */
+.pop{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(3,4,12,.66);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:popFade .35s ease-out}
+.pop-card{position:relative;width:min(520px,100%);max-height:100%;overflow:auto;background:radial-gradient(ellipse at 90% 0%,rgba(217,119,255,.16),transparent 55%),radial-gradient(ellipse at 0% 100%,rgba(120,227,232,.12),transparent 55%),var(--deep);border:1px solid rgba(244,213,141,.35);border-radius:24px;padding:34px 30px 26px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(244,213,141,.08);animation:popRise .45s cubic-bezier(.2,.8,.2,1)}
+.pop-card h2{font-size:clamp(24px,4vw,32px);font-weight:300;line-height:1.15;margin-top:10px}
+.pop-card h2 b{font-weight:700;color:var(--star)}
+.pop-card .hint{color:var(--dim);margin:10px 0 22px}
+.pop-x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--dim);font-size:20px;cursor:pointer}
+.pop-x:hover{color:var(--ink);border-color:var(--star)}
+.pop-opts{display:grid;gap:10px}
+.pop-opt{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--hull);border:1px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer;transition:border-color .2s,transform .2s,background .2s}
+.pop-opt:hover,.pop-opt:focus-visible{border-color:var(--star);background:rgba(244,213,141,.07);transform:translateX(3px)}
+.pop-opt .pdot{width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
+.pop-opt b{display:block;font-weight:600}
+.pop-opt small{color:var(--dim);font-size:13.5px}
+.pop-opt .arr{color:var(--star);font-size:18px}
+.pop-skip{margin-top:18px;background:none;border:0;color:var(--dim);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.pop-skip:hover{color:var(--ink)}
+@keyframes popFade{from{opacity:0}}
+@keyframes popRise{from{opacity:0;transform:translateY(18px) scale(.97)}}
+
+.ufo-toggle{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:10px 14px;cursor:pointer;white-space:nowrap;transition:border-color .2s}
+.ufo-toggle:hover{border-color:var(--ion)}
+.ufo-toggle[aria-pressed="false"]{color:var(--dim)}
+.ufo-toggle[aria-pressed="false"] svg{opacity:.45;filter:grayscale(1)}
+.ufo-toggle[aria-pressed="false"] .beam{display:none}
+.navphone{position:relative;color:var(--ion);border-color:rgba(120,227,232,.4);background:radial-gradient(ellipse at 20% 50%,rgba(120,227,232,.16),transparent 70%),rgba(11,13,34,.6);padding-left:12px;gap:8px}
+.navphone:hover{border-color:var(--ion);box-shadow:0 0 22px rgba(120,227,232,.25)}
+.navphone span{font-family:var(--f-mono);color:#dffbfd;letter-spacing:.14em;text-shadow:0 0 8px rgba(120,227,232,.85),0 0 18px rgba(120,227,232,.35)}
+.navphone::after{content:"";position:absolute;inset:-1px;border-radius:999px;border:1px solid var(--ion);opacity:0;pointer-events:none;animation:ping 4.5s ease-out infinite}
+.navphone{width:46px;height:46px;padding:0!important;justify-content:center}
+.navphone span{position:absolute;top:calc(100% + 10px);left:50%;transform:translate(-50%,-4px);white-space:nowrap;font-size:12px;padding:7px 12px;border-radius:999px;background:rgba(11,13,34,.95);border:1px solid rgba(120,227,232,.4);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.navphone:hover span,.navphone:focus-visible span{opacity:1;transform:translate(-50%,0)}
+.navphone .dish{filter:drop-shadow(0 0 5px rgba(120,227,232,.7))}
+.navphone .w{animation:wave 2.4s ease-in-out infinite;opacity:.15}
+.navphone .w2{animation-delay:.3s}.navphone .w3{animation-delay:.6s}
+@keyframes wave{0%,100%{opacity:.15}30%{opacity:1}60%{opacity:.15}}
+@keyframes ping{0%{opacity:.75;transform:scale(1)}55%,100%{opacity:0;transform:scale(1.12,1.55)}}
+.cosmic-num{font-family:var(--f-mono);color:#dffbfd!important;letter-spacing:.08em;text-shadow:0 0 8px rgba(120,227,232,.85),0 0 18px rgba(120,227,232,.35)}
+.launch{gap:10px;overflow:visible;position:relative;box-shadow:0 0 0 rgba(244,213,141,0);transition:box-shadow .3s,transform .2s,background .2s}
+.launch:hover{box-shadow:0 0 26px rgba(244,213,141,.55),0 0 60px rgba(255,138,61,.25)}
+.launch .rk{display:inline-grid;place-items:center;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.launch .rk svg{display:block;overflow:visible}
+.launch .flame{transform-origin:9px 16.5px;transform:scaleY(.35);opacity:.6;transition:transform .3s,opacity .3s}
+.launch:hover .rk{transform:translateY(-5px) rotate(8deg)}
+.launch:hover .flame{transform:scaleY(1);opacity:1;animation:flick .12s steps(2) infinite alternate}
+@keyframes flick{to{transform:scaleY(.82)}}
+.launch .short{display:none}
+@media (max-width:560px){.launch .full{display:none}.launch .short{display:inline}}
+/* Gold hover glow on every button */
+.btn{transition:border-color .2s,background .2s,transform .2s,box-shadow .3s,color .2s}
+.btn:hover,.btn:focus-visible{box-shadow:0 0 26px rgba(244,213,141,.55),0 0 60px rgba(255,138,61,.25)}
+.btn:not(.gold):hover,.btn:not(.gold):focus-visible{border-color:var(--star);color:#fff3cf;background:rgba(244,213,141,.08);box-shadow:0 0 22px rgba(244,213,141,.4),0 0 50px rgba(255,138,61,.18)}
+.navphone:hover,.navphone:focus-visible{border-color:var(--ion);color:var(--ion);background:radial-gradient(ellipse at 20% 50%,rgba(120,227,232,.2),transparent 70%),rgba(11,13,34,.6);box-shadow:0 0 26px rgba(120,227,232,.45),0 0 60px rgba(120,227,232,.18)}
+.pop-opt:hover,.pop-opt:focus-visible,.play:hover{box-shadow:0 0 26px rgba(244,213,141,.4),0 0 60px rgba(255,138,61,.15)}
+.ba-now{position:absolute;top:14px;right:14px;z-index:3;display:flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#1a1405;background:var(--star);padding:8px 12px;border-radius:999px;box-shadow:0 0 24px rgba(244,213,141,.6);opacity:0;transform:translateY(-6px);transition:opacity .3s,transform .3s;pointer-events:none}
+.ba.playing .ba-now{opacity:1;transform:none}
+.eq{display:inline-flex;align-items:flex-end;gap:2px;height:12px}
+.eq i{width:3px;height:30%;background:currentColor;border-radius:1px}
+.ba.playing .eq i,.btn.playing .eq i{animation:eqb .7s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:.15s!important}.eq i:nth-child(3){animation-delay:.3s!important}.eq i:nth-child(4){animation-delay:.45s!important}
+@keyframes eqb{to{height:100%}}
+.ba-play{display:flex;justify-content:center;margin-top:20px}
+.ba-play .btn{padding:16px 28px;font-size:14px}
+.ba-play .btn.playing{box-shadow:0 0 26px rgba(244,213,141,.55),0 0 60px rgba(255,138,61,.25)}
+.btn.playing{border-color:var(--star)}
+footer .legal-links a{color:var(--dim);text-decoration:none}
+footer .legal-links a:hover{color:var(--star)}
+.pimg{position:relative;overflow:hidden}
+.callpop{position:absolute;top:12px;right:12px;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:7px 11px;border-radius:999px;background:#5be38a;color:#05200f;box-shadow:0 0 20px rgba(91,227,138,.6);opacity:0;transform:translateY(-8px);pointer-events:none}
+.callpop.go{animation:callin 1.8s ease forwards}
+@keyframes callin{0%{opacity:0;transform:translateY(-8px)}15%,75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-4px)}}
+.likebtn{display:inline-flex;align-items:center;gap:6px;font:inherit;color:var(--dim);background:none;border:0;padding:0;cursor:pointer}
+.likebtn svg{width:16px;height:16px;fill:#ff3b5c;filter:drop-shadow(0 0 6px rgba(255,59,92,.6))}
+.likebtn.beat svg{animation:beat 1.1s ease-in-out infinite}
+@keyframes beat{0%,40%,100%{transform:scale(1)}10%{transform:scale(1.35)}22%{transform:scale(1.08)}30%{transform:scale(1.3)}}
+.likebtn.bump b{color:#ff7a92}
+.post .stats{flex-wrap:wrap}
+.post .stats .calls{margin-left:auto;color:#5be38a}
+.post .stats .calls b{color:#5be38a}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+.smart{color:var(--star);font-weight:700}
+
+/* back to top */
+.totop{position:fixed;right:max(18px,calc(env(safe-area-inset-right,0px) + 14px));bottom:max(18px,calc(env(safe-area-inset-bottom,0px) + 14px));z-index:90;width:52px;height:52px;border-radius:50%;border:1px solid var(--star);background:rgba(11,13,34,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--star);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 18px rgba(244,213,141,.25);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .3s,transform .3s,background .2s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{background:rgba(244,213,141,.18)}
+.totop svg{width:22px;height:22px}
+.totop svg.ring{overflow:visible;position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:3}
+.ring-bg{stroke:rgba(244,213,141,.15)}
+.ring-fg{stroke:var(--star);stroke-linecap:round;stroke-dasharray:150.8;stroke-dashoffset:150.8;filter:drop-shadow(0 0 4px rgba(244,213,141,.7))}
+.totop{border-color:transparent}
+.readline{position:fixed;left:0;right:0;top:0;height:3px;z-index:95;pointer-events:none}
+.readline i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#78e3e8,#f4d58d);box-shadow:0 0 10px rgba(244,213,141,.6)}
+@media (max-width:600px){.totop{width:46px;height:46px}}
+
+/* Space music button: round, matches the back-to-top button */
+.musicbtn{position:fixed;left:max(18px,calc(env(safe-area-inset-left,0px) + 14px));bottom:max(18px,calc(env(safe-area-inset-bottom,0px) + 14px));z-index:90;width:52px;height:52px;padding:0;border-radius:50%;border:1px solid var(--star);background:rgba(11,13,34,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--star);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 18px rgba(244,213,141,.25);transition:background .2s,box-shadow .3s}
+.musicbtn:hover{background:rgba(244,213,141,.18)}
+.musicbtn .disc{display:grid;place-items:center}
+.musicbtn .disc svg{width:22px;height:22px}
+.musicbtn .mlabel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.musicbtn .bars{display:none;gap:3px;align-items:flex-end;height:18px}
+.musicbtn .bars i{width:3px;border-radius:2px;background:var(--star);animation:mbar 1s ease-in-out infinite alternate}
+.musicbtn .bars i:nth-child(2){animation-delay:-.35s}.musicbtn .bars i:nth-child(3){animation-delay:-.7s}.musicbtn .bars i:nth-child(4){animation-delay:-.2s}
+@keyframes mbar{from{height:4px}to{height:18px}}
+.musicbtn.on .bars{display:flex}
+.musicbtn.on .note{display:none}
+.musicbtn.on{animation:mglow 2.4s ease-in-out infinite}
+@keyframes mglow{0%,100%{box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 14px rgba(244,213,141,.3)}50%{box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 30px rgba(244,213,141,.6)}}
+.musicbtn.nudge{animation:mnudge 1.6s ease-in-out infinite}
+@keyframes mnudge{0%,100%{box-shadow:0 0 0 0 rgba(244,213,141,.5)}50%{box-shadow:0 0 0 10px rgba(244,213,141,0)}}
+@media (max-width:600px){.musicbtn{width:46px;height:46px}}
+</style>
+<style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="pc"><circle cx="50" cy="50" r="40"/></clipPath>
+    <clipPath id="pcs"><circle cx="70" cy="50" r="28"/></clipPath>
+    <clipPath id="ringBack"><rect x="0" y="0" width="140" height="50"/></clipPath>
+    <clipPath id="ringFront"><rect x="0" y="50" width="140" height="50"/></clipPath>
+    <radialGradient id="shade" cx="34%" cy="30%" r="78%"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".42" stop-color="#000" stop-opacity="0"/><stop offset=".82" stop-color="#000" stop-opacity=".72"/><stop offset="1" stop-color="#000" stop-opacity=".92"/></radialGradient>
+    <radialGradient id="ocean" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#3f8fe0"/><stop offset="1" stop-color="#0d2f6b"/></radialGradient>
+    <radialGradient id="marsBase" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#e07a45"/><stop offset=".6" stop-color="#b4461c"/><stop offset="1" stop-color="#6a2410"/></radialGradient>
+    <linearGradient id="nepBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb2ff"/><stop offset=".35" stop-color="#4a7fe6"/><stop offset=".55" stop-color="#3a69d4"/><stop offset=".7" stop-color="#5287ea"/><stop offset="1" stop-color="#2a4fb0"/></linearGradient>
+    <linearGradient id="jupBands" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cdb79a"/><stop offset=".12" stop-color="#e9dcc6"/><stop offset=".2" stop-color="#b07a4e"/><stop offset=".27" stop-color="#e6d2b4"/>
+      <stop offset=".36" stop-color="#c58f5f"/><stop offset=".44" stop-color="#f2e6d0"/><stop offset=".55" stop-color="#efe2ca"/><stop offset=".62" stop-color="#a9673f"/>
+      <stop offset=".7" stop-color="#dcc3a0"/><stop offset=".8" stop-color="#b98b62"/><stop offset=".9" stop-color="#e2d3bb"/><stop offset="1" stop-color="#a48a6c"/>
+    </linearGradient>
+    <linearGradient id="satBands" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8c08e"/><stop offset=".25" stop-color="#f1deb0"/><stop offset=".38" stop-color="#c9a466"/><stop offset=".5" stop-color="#f4e4bc"/>
+      <stop offset=".62" stop-color="#d6b57b"/><stop offset=".78" stop-color="#ecd7a6"/><stop offset="1" stop-color="#b8975e"/>
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f7a55"/><stop offset=".5" stop-color="#f0dcb0"/><stop offset="1" stop-color="#8f7a55"/></linearGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence stitchTiles="stitch" type="fractalNoise" baseFrequency=".07" numOctaves="4" seed="4"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues=".55 .55"/></feComponentTransfer></filter>
+    <filter id="swirl" x="0" y="0" width="100%" height="100%"><feTurbulence stitchTiles="stitch" type="fractalNoise" baseFrequency=".012 .16" numOctaves="4" seed="11"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues=".6 .6"/></feComponentTransfer></filter>
+    <filter id="land" x="0" y="0" width="100%" height="100%"><feTurbulence stitchTiles="stitch" type="fractalNoise" baseFrequency=".03" numOctaves="5" seed="8"/><feColorMatrix type="matrix" values="0 0 0 0 .27  0 0 0 0 .5  0 0 0 0 .22  5 0 0 0 -2.55"/></filter>
+    <filter id="clouds" x="0" y="0" width="100%" height="100%"><feTurbulence stitchTiles="stitch" type="fractalNoise" baseFrequency=".05 .09" numOctaves="4" seed="2"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  6 0 0 0 -3.2"/></filter>
+  </defs>
+</svg>
+
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Space D Studios home"><img src="logo.png" alt="Space D Studios" width="160" height="52"></a>
+    <ul id="navLinks">
+      <li><a href="home.html" aria-current="page">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="jingles.html">Jingles</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="book.html">Book a call</a></li>
+    </ul>
+    <div class="row" style="gap:10px;flex-wrap:nowrap">
+      <button class="ufo-toggle" id="ufoToggle" type="button" aria-pressed="true"><svg width="22" height="14" viewBox="0 0 44 28" aria-hidden="true"><path d="M13 13a9 9 0 0 1 18 0z" fill="#9fe9ee"/><ellipse cx="22" cy="16" rx="21" ry="6" fill="#8a91b8"/><circle cx="12" cy="16.5" r="1.6" fill="#f4d58d"/><circle cx="22" cy="17" r="1.6" fill="#f4d58d"/><circle cx="32" cy="16.5" r="1.6" fill="#f4d58d"/><path class="beam" d="M17 21h10l5 7H12z" fill="#78e3e8" opacity=".5"/></svg><span>UFO on</span></button>
+      <a class="btn navphone" href="tel:+18659781210" aria-label="Call (865) 978-1210" title="Call (865) 978-1210"><svg class="dish" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-linecap="round"><path d="M4.5 9.5a7.2 7.2 0 0 0 10 10z" fill="rgba(120,227,232,.25)" stroke="#dffbfd" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.5 14.5l3.2-3.2" stroke="#dffbfd" stroke-width="1.6"/><circle cx="13.2" cy="10.8" r="1.3" fill="#f4d58d"/><path d="M8 19.6l-2.2 2.6h5.6" stroke="#dffbfd" stroke-width="1.6"/><path class="w w1" d="M15.6 8.4a3.4 3.4 0 0 1 0 4.8" stroke="#78e3e8" stroke-width="1.6" transform="rotate(-45 15.6 10.8)"/><path class="w w2" d="M17.6 6.4a6.2 6.2 0 0 1 0 8.8" stroke="#78e3e8" stroke-width="1.6" transform="rotate(-45 17.6 10.8)"/><path class="w w3" d="M19.6 4.4a9 9 0 0 1 0 12.8" stroke="#78e3e8" stroke-width="1.6" transform="rotate(-45 19.6 10.8)"/></svg><span>(865) 978-1210</span></a>
+      <a class="btn gold launch" href="#quote"><span class="rk" aria-hidden="true"><svg width="18" height="22" viewBox="0 0 18 22"><path class="flame" d="M6.4 16.5 9 22l2.6-5.5z" fill="#ff8a3d"/><path class="flame f2" d="M7.6 16.5 9 19.6l1.4-3.1z" fill="#fff2b0"/><path d="M9 1c3 2.2 4.2 5.6 4 9.6l2.4 2.6v3l-3.2-1.6H5.8L2.6 16.2v-3L5 10.6C4.8 6.6 6 3.2 9 1z" fill="#1a1405"/><circle cx="9" cy="8" r="1.7" fill="#78e3e8"/></svg></span><span class="full">Launch my quote</span><span class="short">Launch</span></a>
+      <button class="menubtn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><i></i></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap grid">
+      <div>
+        <p class="label">Space D Studios · Custom <span class="smart">Smart</span> Websites for East Tennessee</p>
+        <h1 style="margin-top:18px">Launch your business <b>into orbit</b><span class="h1sub">with a <span class="smart">Smart</span> Website.</span></h1>
+        <p class="lede">A <span class="smart">Smart</span> Website that sells, software that saves you hours, a song people remember, and reviews and posts that keep you in front of customers. One business per trade, per town. When you're on board, the seat is yours.</p>
+        <div class="row">
+          <a class="btn gold" href="#quote">Claim your trade</a>
+          <a class="btn" href="#services">See what's on board →</a>
+        </div>
+        <div class="coords">
+          <span class="reply">Reply within <i>1 business day</i></span>
+          <span>Based in Loudon · serving Knoxville &amp; East Tennessee</span>
+          <span class="geo">35.74° N · 84.33° W</span>
+        </div>
+      </div>
+      <div class="orbit-art" aria-label="Our five services">
+        <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+        <div class="spin"><div class="moon"></div></div>
+        <div class="spin s2"><div class="moon"></div></div>
+        <div class="spin s3"><div class="moon"></div></div>
+        <div class="core"></div>
+        <a class="tag" href="#launch" style="--c:#f4d58d;top:4%;left:4%">Website</a>
+        <a class="tag" href="#jingle" style="--c:#d977ff;top:12%;right:-2%">Jingle</a>
+        <a class="tag" href="#autopilot" style="--c:#78e3e8;top:52%;right:-6%">Automations</a>
+        <a class="tag" href="#reviews" style="--c:#ffb35c;bottom:4%;right:14%">Reviews</a>
+        <a class="tag" href="#social" style="--c:#7fa8ff;top:58%;left:-6%">Social media</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="wrap">
+      <span><b>1</b> business per trade, per town</span>
+      <span>Built by hand · <b>never</b> a template</span>
+      <span><b>$1,399</b> · Smart Website + Google profile + jingle</span>
+      <span>A real person · <b>no</b> call center</span>
+    </div>
+  </div>
+
+  <!-- FOUNDATION -->
+  <section id="foundation" class="fnd">
+    <div class="wrap">
+      <div class="fnd-head">
+        <p class="label">The launch pad · everything you need to lift off</p>
+        <h2>Three big things. <b>One flat $1,399.</b></h2>
+        <p class="lede">Most companies sell these one at a time. We build all three together, so they look, sound and work like one business from day one.</p>
+      </div>
+      <div class="fnd-grid">
+        <article class="fcard">
+          <span class="fno">01</span>
+          <h3>A Custom <span class="smart">Smart</span> Website</h3>
+          <p>Built by hand for your business, never a template. It quotes, books or takes a deposit right on the page, and works for you while you sleep.</p>
+          <ul><li>Designed around your trade and your town</li><li>Built for phones first, with tap-to-call</li><li>Instant quotes, booking or deposits</li></ul>
+        </article>
+        <article class="fcard">
+          <span class="fno">02</span>
+          <h3>A professional Google Business Profile</h3>
+          <p>A complete audit first, then every step done right, so you show up when neighbors search for what you do.</p>
+          <ul><li>Full audit of your current listing</li><li>Categories, services, hours and service area</li><li>Photos, description and a review link that matches your website</li></ul>
+        </article>
+        <article class="fcard">
+          <span class="fno">03</span>
+          <h3>Your own custom jingle</h3>
+          <p>A studio-grade song that makes people remember your name, matched to your website and your social media.</p>
+          <ul><li>Written and produced for your business</li><li>Ready for your website, videos and socials</li><li>Yours to keep and use anywhere</li></ul>
+        </article>
+      </div>
+      <div class="fnd-total">
+        <div><b>All three, one flat price</b><span>Website, Google profile and jingle, built together.</span></div>
+        <div class="fnd-price">$1,399</div>
+        <a class="btn gold" href="#quote">Claim your foundation</a>
+      </div>
+      <p class="fnd-next"><span class="label">What's next</span>A solid foundation is what makes the next step pay off: <b>AI integration</b> and <b>automation</b> that answer, follow up and book for you.</p>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">Mission manifest</p>
+        <h2>It starts with a <b>Smart Website.</b></h2>
+        <p class="lede">Every client gets the same foundation: a Custom <span class="smart">Smart</span> Website, a professional Google Business Profile and a studio-grade custom jingle. Once you're in orbit, add automation, reviews and social media.</p>
+        <a class="btn" href="services.html" style="justify-self:start">See every service in detail →</a>
+      </div>
+
+      <div class="services">
+        <article class="svc lead">
+          <span class="orbitno">ORBIT 01</span>
+          <svg class="planet" viewBox="0 0 100 100" aria-hidden="true" style="--glow:rgba(110,180,255,.55)"><g clip-path="url(#pc)"><rect width="100" height="100" fill="url(#ocean)"/><g class="surf"><animateTransform attributeName="transform" type="translate" from="0 0" to="-100 0" dur="22s" repeatCount="indefinite"/><rect width="100" height="100" filter="url(#land)"/><rect x="100" width="100" height="100" filter="url(#land)"/></g><g class="surf fast"><animateTransform attributeName="transform" type="translate" from="0 0" to="-100 0" dur="14s" repeatCount="indefinite"/><rect width="100" height="100" filter="url(#clouds)" opacity=".85"/><rect x="100" width="100" height="100" filter="url(#clouds)" opacity=".85"/></g></g><circle cx="50" cy="50" r="40" fill="url(#shade)"/><circle cx="50" cy="50" r="40.5" fill="none" stroke="rgba(150,200,255,.5)" stroke-width="1"/></svg>
+          <div><h3>Custom <span class="smart">Smart</span> Websites</h3><p class="sub">built by hand, built to sell</p></div>
+          <p>A fast, beautiful <span class="smart">Smart</span> Website with a tool your customers actually use: an instant quote, booking or a deposit, right on the page. It works for you while you sleep.</p>
+          <ul>
+            <li>Designed for your business, never a template</li>
+            <li>Built for phones first, with tap-to-call</li>
+            <li>Self-service quotes, booking and deposits</li>
+            <li>Quote requests sent straight to your phone</li>
+          </ul>
+          <p class="foundation"><b>Your foundation includes</b><span>Custom Smart Website</span><span>Professional Google Business Profile</span><span>Studio-grade custom jingle</span></p>
+          <div class="price">Your whole foundation, one flat <b>$1,399</b></div>
+          <a class="btn" href="#quote">Get a quote</a>
+        </article>
+        <p class="addon-label label">Once you're in orbit · add-ons</p>
+
+        <article class="svc wide">
+          <span class="orbitno">ORBIT 02</span>
+          <svg class="planet" viewBox="0 0 100 100" aria-hidden="true" style="--glow:rgba(100,150,255,.5)"><g clip-path="url(#pc)"><rect width="100" height="100" fill="url(#nepBase)"/><g class="surf"><animateTransform attributeName="transform" type="translate" from="0 0" to="-100 0" dur="22s" repeatCount="indefinite"/><rect width="100" height="100" filter="url(#swirl)" style="mix-blend-mode:overlay" opacity=".55"/><rect x="100" width="100" height="100" filter="url(#swirl)" style="mix-blend-mode:overlay" opacity=".55"/></g></g><circle cx="50" cy="50" r="40" fill="url(#shade)"/></svg>
+          <div><h3>Custom automation software</h3><p class="sub">smart integrations that do the busywork</p></div>
+          <p>Get your evenings back. The calling back, the chasing, the reminding: we build software around the way you already work, so those jobs happen while you're out doing the real work.</p>
+          <ul>
+            <li>Instant text-back when you miss a call</li>
+            <li>Follow-ups on quotes that went quiet</li>
+            <li>Appointment reminders, so fewer no-shows</li>
+            <li>Every lead in one place, on your phone</li>
+          </ul>
+          <p class="callout"><strong>Already have a website?</strong>No problem. We connect to the site, phone number and calendar you already have.</p>
+          <a class="btn" href="#autopilot">See it in action</a>
+        </article>
+
+        <article class="svc wide">
+          <span class="orbitno">ORBIT 03</span>
+          <svg class="planet saturn" viewBox="0 0 140 100" aria-hidden="true" style="--glow:rgba(244,213,141,.45)"><g transform="rotate(-16 70 50)"><g clip-path="url(#ringBack)"><ellipse cx="70" cy="50" rx="62" ry="13" fill="none" stroke="url(#ringGrad)" stroke-width="7" opacity=".9"/><ellipse cx="70" cy="50" rx="50" ry="10.5" fill="none" stroke="url(#ringGrad)" stroke-width="5" opacity=".7"/><ellipse cx="70" cy="50" rx="62" ry="13" fill="none" stroke="#fff3d6" stroke-width="2" stroke-linecap="round" stroke-dasharray="0.6 11.4" opacity=".75"><animate attributeName="stroke-dashoffset" from="0" to="-120" dur="7s" repeatCount="indefinite"/></ellipse><ellipse cx="70" cy="50" rx="56" ry="11.8" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="0.4 5.6" opacity=".55"><animate attributeName="stroke-dashoffset" from="0" to="-60" dur="4s" repeatCount="indefinite"/></ellipse><ellipse cx="70" cy="50" rx="50" ry="10.5" fill="none" stroke="#f4d58d" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1 9" opacity=".6"><animate attributeName="stroke-dashoffset" from="0" to="-100" dur="5s" repeatCount="indefinite"/></ellipse></g></g><g clip-path="url(#pcs)"><rect x="40" y="20" width="60" height="60" fill="url(#satBands)" transform="rotate(-16 70 50)"/><g class="surf s60"><animateTransform attributeName="transform" type="translate" from="0 0" to="-60 0" dur="16s" repeatCount="indefinite"/><rect x="40" y="20" width="60" height="60" filter="url(#swirl)" style="mix-blend-mode:overlay" opacity=".35"/><rect x="100" y="20" width="60" height="60" filter="url(#swirl)" style="mix-blend-mode:overlay" opacity=".35"/></g></g><circle cx="70" cy="50" r="28" fill="url(#shade)"/><g transform="rotate(-16 70 50)"><g clip-path="url(#ringFront)"><ellipse cx="70" cy="50" rx="62" ry="13" fill="none" stroke="url(#ringGrad)" stroke-width="7" opacity=".95"/><ellipse cx="70" cy="50" rx="50" ry="10.5" fill="none" stroke="url(#ringGrad)" stroke-width="5" opacity=".75"/><ellipse cx="70" cy="50" rx="62" ry="13" fill="none" stroke="#fff3d6" stroke-width="2" stroke-linecap="round" stroke-dasharray="0.6 11.4" opacity=".75"><animate attributeName="stroke-dashoffset" from="0" to="-120" dur="7s" repeatCount="indefinite"/></ellipse><ellipse cx="70" cy="50" rx="56" ry="11.8" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="0.4 5.6" opacity=".55"><animate attributeName="stroke-dashoffset" from="0" to="-60" dur="4s" repeatCount="indefinite"/></ellipse><ellipse cx="70" cy="50" rx="50" ry="10.5" fill="none" stroke="#f4d58d" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1 9" opacity=".6"><animate attributeName="stroke-dashoffset" from="0" to="-100" dur="5s" repeatCount="indefinite"/></ellipse></g></g></svg>
+          <div><h3>Your own song</h3><p class="sub">free with every website build</p></div>
+          <p>We write and produce a jingle around your name, your town and your trade. People forget names. They remember songs.</p>
+          <ul>
+            <li>Your full jingle, yours to keep</li>
+            <li>A version for your hold music and voicemail</li>
+            <li>A short cut for videos and ads</li>
+            <li>Radio-ready whenever you are</li>
+          </ul>
+          <a class="btn" href="jingles.html">Hear the jingles</a>
+        </article>
+
+        <article class="svc wide">
+          <span class="orbitno">ORBIT 04</span>
+          <svg class="planet" viewBox="0 0 100 100" aria-hidden="true" style="--glow:rgba(240,190,120,.45)"><g clip-path="url(#pc)"><rect width="100" height="100" fill="url(#jupBands)" transform="rotate(-8 50 50)"/><g class="surf"><animateTransform attributeName="transform" type="translate" from="0 0" to="-100 0" dur="22s" repeatCount="indefinite"/><rect width="100" height="100" filter="url(#swirl)" style="mix-blend-mode:overlay" opacity=".7"/><rect x="100" width="100" height="100" filter="url(#swirl)" style="mix-blend-mode:overlay" opacity=".7"/></g></g><circle cx="50" cy="50" r="40" fill="url(#shade)"/></svg>
+          <div><h3>Reputation management</h3><p class="sub">more five-star reviews, handled for you</p></div>
+          <p>Most happy customers never think to leave a review. We ask them at the right moment, keep an eye on every new review, and help you answer each one so the next customer picks you.</p>
+          <ul>
+            <li>Review requests sent after every job</li>
+            <li>New reviews sent straight to your phone</li>
+            <li>Replies written for you to approve</li>
+            <li>Your best reviews shown on your website</li>
+          </ul>
+          <a class="btn" href="#reviews">Watch them roll in</a>
+        </article>
+
+        <article class="svc wide">
+          <span class="orbitno">ORBIT 05</span>
+          <svg class="planet" viewBox="0 0 100 100" aria-hidden="true" style="--glow:rgba(230,110,60,.45)"><g clip-path="url(#pc)"><rect width="100" height="100" fill="url(#marsBase)"/><g class="surf"><animateTransform attributeName="transform" type="translate" from="0 0" to="-100 0" dur="22s" repeatCount="indefinite"/><rect width="100" height="100" filter="url(#grain)" style="mix-blend-mode:overlay" opacity=".3"/><rect x="100" width="100" height="100" filter="url(#grain)" style="mix-blend-mode:overlay" opacity=".3"/></g></g><circle cx="50" cy="50" r="40" fill="url(#shade)"/></svg>
+          <div><h3>Social media management</h3><p class="sub">your business, seen every week</p></div>
+          <p>We plan, write and post for you, using your real jobs, your photos and your song, so your page stays active without taking up your evenings.</p>
+          <ul>
+            <li>Regular posts planned and written for you</li>
+            <li>Your real jobs, photos and before-and-afters</li>
+            <li>Short videos with your jingle</li>
+            <li>Comments and messages kept an eye on</li>
+          </ul>
+          <a class="btn" href="#social">See a post</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEFORE / AFTER -->
+  <section id="launch">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">Before and after</p>
+        <h2>Drag to see the <b>launch.</b></h2>
+        <p class="lede">The same business, before and after a Space D build. Slide left to launch the new site and hear its jingle. Slide right to go back.</p>
+      </div>
+      <div class="ba" id="ba" style="--cut:50%">
+        <img class="pane" src="before.jpg" alt="Northstar Holiday Lighting's old website: a cluttered red and green page with clip art and a blurry photo">
+        <img class="pane after" src="after.jpg" alt="Northstar Holiday Lighting's new website: a lit-up stone house at night with an instant $1,120 estimate card">
+        <div class="handle"></div>
+        <span class="tagb l">BEFORE</span><span class="tagb r">AFTER</span>
+        <div class="ba-now" id="baNow" aria-live="polite"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="baNowTxt">Now playing · Northstar jingle</span></div>
+        <audio id="nsJingle" src="northstar-jingle.mp3" preload="auto"></audio>
+        <input id="baRange" type="range" min="0" max="100" value="50" aria-label="Slide between the before and after website">
+      </div>
+      <div class="ba-play">
+        <button class="btn gold" type="button" id="baPlay"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Play the Northstar jingle</span></button>
+      </div>
+      <div class="ba-foot">
+        <p class="note">Made-up business. Real jingle, made for this demo.</p>
+        <div class="row"><a class="btn gold" href="#quote">Get a quote</a><a class="btn" href="#work">See our work</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTOMATION -->
+  <section id="autopilot">
+    <div class="wrap split">
+      <div class="panel">
+        <div class="panel-head"><span class="who"><span class="dot"></span>Northstar Holiday Lighting</span><span class="label">Autopilot</span></div>
+        <ol class="tl" id="tl">
+          <li><span class="tm">7:42 PM</span><span class="pt"></span><span><b>New quote request from your website</b><small>Sarah M. · 140 ft roofline · $1,120 estimate</small></span></li>
+          <li><span class="tm">7:42 PM</span><span class="pt"></span><span><b>Text sent to Sarah, instantly</b><small>"Thanks, Sarah! Here's your estimate and a link to pick a time."</small></span></li>
+          <li><span class="tm">7:43 PM</span><span class="pt"></span><span><b>Added to your pipeline</b><small>New lead → Quote sent</small></span></li>
+          <li><span class="tm">8:05 PM</span><span class="pt"></span><span><b>Sarah booked and paid her deposit</b><small>Thursday, 10:00 AM install · on your calendar</small></span></li>
+          <li><span class="tm">Wed</span><span class="pt"></span><span><b>Reminder text sent</b><small>"See you tomorrow at 10!"</small></span></li>
+          <li><span class="tm">Fri</span><span class="pt"></span><span><b>Thank-you text and final invoice sent</b><small>After the lights are up and the job is marked done</small></span></li>
+        </ol>
+        <div class="tally"><span>Your time spent</span><b>0 minutes</b></div>
+      </div>
+      <div class="copy">
+        <p class="label">Custom automation software</p>
+        <h2>Watch the busywork <b>drift away.</b></h2>
+        <p class="lede">A customer asks for a quote at 7:42 at night. You're having dinner with your family. Here's everything that happens next, without you touching your phone.</p>
+        <div class="row"><button class="btn" id="tlPlay" type="button">Play it again</button><a class="btn gold" href="#quote">Get started</a></div>
+        <p class="note">An illustration with a made-up business. Every setup is built around how your business works.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- JINGLE -->
+  <section id="jingle">
+    <div class="wrap split">
+      <div class="copy">
+        <p class="label">Your signature</p>
+        <h2>People forget names. They <b>remember songs.</b></h2>
+        <p class="lede">We write and produce a jingle around your name, your town and your trade. When they need you months from now, your song is what pops into their head.</p>
+        <div class="uses">
+          <div><b>On hold</b>Callers hear your song instead of silence.</div>
+          <div><b>Voicemail</b>Even a missed call remembers who you are.</div>
+          <div><b>Videos and ads</b>Short videos and local ads that sound like you.</div>
+          <div><b>Radio-ready</b>When you want to be on the air, it's already made.</div>
+        </div>
+        <div class="row"><a class="btn gold" href="#quote">Get a jingle quote</a><a class="btn" href="jingles.html">Hear six industry jingles →</a></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><span class="who"><span class="dot"></span>Space D Studios</span><span class="label">Transmission</span></div>
+        <div class="track">
+          <p class="label" style="color:var(--star)">Now on the air</p>
+          <p class="ttl">Designed to Be Discovered</p>
+          <p class="note">The Space D Studios jingle · 0:30</p>
+        </div>
+        <audio id="sdJingle" src="spaced-jingle.mp3" preload="metadata"></audio>
+        <div class="player">
+          <button class="skip" id="sdBack" type="button" aria-label="Rewind 10 seconds"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6 3 12l8 6zM21 6l-8 6 8 6z" fill="currentColor"/></svg><span>10</span></button>
+          <button class="play" id="playBtn" type="button" aria-label="Play the Space D jingle">
+            <svg id="playIco" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg>
+          </button>
+          <button class="skip" id="sdFwd" type="button" aria-label="Fast forward 10 seconds"><span>10</span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 6l8 6-8 6zM3 6l8 6-8 6z" fill="currentColor"/></svg></button>
+          <div class="wave" id="wave" aria-hidden="true"></div>
+          <span class="jtime" id="sdTime">0:30</span>
+        </div>
+        <div class="seekrow"><span class="jtime" id="sdNow">0:00</span><input type="range" id="sdSeek" min="0" max="30" step="0.1" value="0" aria-label="Jump to a point in the jingle"><span class="jtime" id="sdDur">0:30</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <div class="wrap split flip">
+      <div class="copy">
+        <p class="label">Reputation management</p>
+        <h2>Watch the five-star reviews <b>pull you up.</b></h2>
+        <p class="lede">Most happy customers never think to leave a review. We ask every one of them and answer every review for you. Month by month, those reviews help you climb when people search near you.</p>
+        <div class="row"><button class="btn" id="rankPlay" type="button">Play it again</button><a class="btn gold" href="#quote">Get started</a></div>
+        <p class="note">An illustration with made-up businesses. Real results depend on your market and take time, and nobody can guarantee a ranking.</p>
+      </div>
+      <div class="panel">
+        <div class="search"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" fill="none" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg>christmas light installers near me</div>
+        <div class="rank-meta"><span>Places · near Lenoir City, TN</span><b id="monthLbl">Month 6</b></div>
+        <ol class="ranks" id="ranks"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL -->
+  <section id="social">
+    <div class="wrap split">
+      <div class="copy">
+        <p class="label">Social media management</p>
+        <h2>Watch one post <b>bring in calls.</b></h2>
+        <p class="lede">We plan, write and post for you, using your real jobs and photos. Neighbors like it, ask questions and tap to call, while you're up hanging the next roofline.</p>
+        <div class="row"><a class="btn gold" href="#quote">Get started</a></div>
+        <p class="note">An illustration with a made-up business. Real results vary with your market and how often you post.</p>
+      </div>
+      <div class="post">
+        <div class="ph"><span class="av">NS</span><div><b>Northstar Holiday Lighting</b><small>Lenoir City, TN</small></div></div>
+        <div class="pimg" id="pimg">
+          <img class="img" src="post.jpg" alt="A craftsman home at dusk with its roofline, trees and bushes lit in warm white" loading="lazy">
+          <span class="callpop" id="callpop" aria-hidden="true">📞 New call</span>
+        </div>
+        <div class="cta">Northstar Holiday Lighting<span>Call now</span></div>
+        <div class="stats"><button class="likebtn" id="likeBtn" type="button" aria-label="Like this post"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.4 2.3 4.5 6 4.5c2.2 0 3.6 1.2 4.5 2.6l1.5 2.1 1.5-2.1c.9-1.4 2.3-2.6 4.5-2.6 3.7 0 5.6 3.9 4 7.2C19.5 16.4 12 21 12 21z"/></svg><b id="likeN">184</b></button><span>💬 <b>3</b></span><span>↗ <b>9</b></span><span class="calls">📞 <b id="callN">0</b> calls</span></div>
+        <div class="cap">
+          <strong>Northstar Holiday Lighting</strong> 140 feet of warm white, up in one afternoon. Booking December installs now, tap Call now for your price.
+          <div class="reply"><strong>Megan T.</strong> Stunning! Is it too late to book for this year?<br><strong style="color:var(--star)">Northstar Holiday Lighting</strong> Not too late, Megan! We still have a few December spots. Tap Call now.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">Selected work</p>
+        <h2>Already <b>in orbit.</b></h2>
+        <p class="lede">A real East Tennessee business, live right now, and booking jobs this season.</p>
+      </div>
+      <article class="xmas">
+        <canvas class="xsnow" aria-hidden="true"></canvas>
+        <div class="xlights" aria-hidden="true"></div>
+        <div class="xgrid">
+          <a class="xshot" href="https://smokymtnlights.com" target="_blank" rel="noopener"><span class="url">smokymtnlights.com</span><img src="smcl.jpg" alt="Smoky Mountain Christmas Lights homepage" loading="lazy"></a>
+          <div class="xcopy">
+            <p class="label xlabel">Flagship · Christmas lights · East Tennessee</p>
+            <h3>Smoky Mountain <span>Christmas Lights</span></h3>
+            <p class="xlede">A holiday lighting business that sells itself while the crew is up on the ladder. Customers price their own home and book online, so the phone rings with jobs, not questions.</p>
+            <ul class="xfeat">
+              <li><b>Measure your own roofline</b>Customers trace their home and the site does the math</li>
+              <li><b>Instant price</b>No waiting on a call back or a quote by email</li>
+              <li><b>Book with a 50% deposit</b>The job is on the calendar and paid for before anyone drives out</li>
+              <li><b>No sales call needed</b>The website does the selling, start to finish</li>
+            </ul>
+            <div class="xbtns">
+              <a class="btn gold" href="https://smokymtnlights.com" target="_blank" rel="noopener">Visit the live site ↗</a>
+              <a class="btn" href="portfolio.html">See more of our work →</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">Only at Space D</p>
+        <h2>One seat per trade. <b>Yours.</b></h2>
+      </div>
+      <div class="why">
+        <div><h3>A real person</h3><p>You work directly with us, not a call center. We know your business, your town and your goals.</p></div>
+        <div><h3>A site that sells for you</h3><p>Every build includes a tool that does a salesperson's job, like an instant quote or a deposit checkout, so leads arrive ready to buy.</p></div>
+        <div><h3>No competitor on board</h3><p>We take one business per trade in each town and make it our mission to put you at the top of your market.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section id="quote">
+    <div class="wrap quote">
+      <div class="copy" style="display:grid;gap:20px">
+        <p class="label">Get a quote</p>
+        <h2 style="font-size:clamp(30px,4vw,50px);line-height:1.08;font-weight:300">Tell us where you want <b style="font-weight:700;color:var(--star)">to land.</b></h2>
+        <p class="lede">Every business is different, so every quote is too. Answer a few questions and we'll come back with a plan and a price built for you.</p>
+        <p class="lede">Every client starts with the same foundation: a <span class="smart">Smart</span> Website, a professional Google Business Profile and your own custom jingle. Automation, reviews and social media come after, once you have something solid to send people to.</p>
+        <p class="lede">We reply within one business day.</p>
+        <p class="lede">Rather talk it through? Call or text <a href="tel:+18659781210" class="cosmic-num" style="font-weight:600;text-decoration:none">(865) 978-1210</a>.</p>
+      </div>
+      <form class="panel form" id="qform" novalidate>
+        <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+
+        <div class="step" data-step="0">
+          <h3>Start with a solid foundation</h3>
+          <p class="hint">Everything else is built on these three.</p>
+          <div class="opts">
+            <label class="opt found"><input type="checkbox" name="svc" value="Foundation: Smart Website + Google Business Profile + custom jingle" id="o1" checked><span><b>Your foundation</b><span class="flist"><em>✦ A custom <span class="smart">Smart</span> Website</em><em>✦ A professional Google Business Profile</em><em>✦ Your own custom jingle</em></span></span></label>
+          </div>
+          <p class="hint addon-hint">Once you're in orbit · optional add-ons</p>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" name="svc" value="Automation software" id="o2"><span><b>Custom automation</b><span>Follow-ups, reminders and leads that handle themselves</span></span></label>
+            <label class="opt"><input type="checkbox" name="svc" value="Reputation management" id="o3"><span><b>Reputation management</b><span>More five-star reviews, asked for and answered for you</span></span></label>
+            <label class="opt"><input type="checkbox" name="svc" value="Social media management" id="o4"><span><b>Social media management</b><span>Posts planned, written and published for you</span></span></label>
+          </div>
+        </div>
+
+        <div class="step" data-step="1" hidden>
+          <h3>Tell us about your business</h3>
+          <p class="hint">So we can check your trade is still open in your town.</p>
+          <div class="fld"><label for="biz">Business name</label><input id="biz" name="biz" placeholder="Northstar Holiday Lighting"></div>
+          <div class="two">
+            <div class="fld"><label for="trade">Trade</label>
+              <select id="trade" name="trade"><option>Christmas lights</option><option>Roofing</option><option>HVAC</option><option>Plumbing</option><option>Electrical</option><option>Pressure washing</option><option>Photography</option><option>Something else</option></select>
+            </div>
+            <div class="fld"><label for="town">Town</label><input id="town" name="town" placeholder="Lenoir City, TN"></div>
+          </div>
+        </div>
+
+        <div class="step" data-step="2" hidden>
+          <h3>How big is the build?</h3>
+          <p class="hint">A rough idea is fine. We'll fine-tune it together.</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="plan" value="One page" id="p1"><span><b>One page · from $1,399</b><span>One sharp page to get you seen and called</span></span></label>
+            <label class="opt"><input type="radio" name="plan" value="Up to five pages" id="p2" checked><span><b>Up to five pages · from $2,499</b><span>Home, Services, About, Gallery and Contact</span></span></label>
+            <label class="opt"><input type="radio" name="plan" value="Bigger build" id="p3"><span><b>Bigger build</b><span>Extra pages $499 each after five; custom tools quoted for you</span></span></label>
+            <label class="opt"><input type="radio" name="plan" value="Not sure yet" id="p4"><span><b>Not sure yet</b><span>Help me pick</span></span></label>
+          </div>
+        </div>
+
+        <div class="step" data-step="3" hidden>
+          <h3>Where should we reach you?</h3>
+          <p class="hint">We reply within one business day.</p>
+          <div class="two">
+            <div class="fld"><label for="nm">Your name</label><input id="nm" name="nm" autocomplete="name"></div>
+            <div class="fld"><label for="ph">Phone</label><input id="ph" name="ph" type="tel" autocomplete="tel"></div>
+          </div>
+          <div class="fld"><label for="em">Email</label><input id="em" name="em" type="email" autocomplete="email"></div>
+          <div class="fld"><label for="nt">Anything else we should know? <span style="color:var(--dim)">(optional)</span></label><textarea id="nt" name="nt" rows="3"></textarea></div>
+        </div>
+
+        <div class="step" data-step="4" hidden>
+          <h3 id="sentTitle">Your request is in 🚀</h3>
+          <p class="hint" id="sentHint">Thanks! We reply within one business day. Here's what you sent:</p>
+          <div class="summary" id="summary"></div>
+          <div class="copyline" id="mailLine" hidden><code id="mail">reserve@spacedstudios.com</code><button class="btn" type="button" id="copyBtn">Copy email</button></div>
+        </div>
+
+        <p class="note qlegal" style="margin-top:14px">By sending, you agree to our <a href="terms.html" style="color:var(--ion)">Terms</a> and <a href="privacy.html" style="color:var(--ion)">Privacy Policy</a>.</p>
+        <p class="err" id="err" role="alert"></p>
+        <div class="form-nav">
+          <button class="btn" type="button" id="back" hidden>← Back</button>
+          <button class="btn gold" type="submit" id="next" style="margin-left:auto">Continue →</button>
+        </div>
+      </form>
+    </div>
+  </section>
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap quote">
+      <div style="display:grid;gap:20px;align-content:start">
+        <p class="label">Questions</p>
+        <h2 style="font-size:clamp(30px,4vw,50px);line-height:1.08;font-weight:300">Mission <b style="font-weight:700;color:var(--star)">briefing.</b></h2>
+        <p class="lede">The things most business owners ask before we start. Don't see yours? Ask us anything.</p>
+        <div class="row"><a class="btn gold" href="#quote">Book a free call</a></div>
+      </div>
+      <div class="panel faq">
+        <details open><summary>What makes it a Smart Website?</summary><p>A Smart Website doesn't just look good, it does a salesperson's job. Customers get an instant quote, book or pay a deposit right on the page, and every request goes straight to your phone. It's built fast for phones with tap-to-call, and set up with the right keywords and a matching Google Business Profile so people can actually find you.</p></details>
+        <details><summary>How much does a website cost?</summary><p>A one-page website starts at $1,399, up to five pages starts at $2,499, and each extra page after that is $499. Your custom jingle is included either way. Custom tools like booking, payments or an online store are quoted after a quick look at what you need.</p></details>
+        <details><summary>What does website care include?</summary><p>For $149 a month we handle hosting, security and updates, and make changes to your website whenever you need them. It's free with automation, reputation or social media management, and you can cancel anytime.</p></details>
+        <details><summary>Is the jingle really free?</summary><p>Yes. Every website we build comes with your own custom jingle. Just want the song on its own? It's quoted separately.</p></details>
+        <details><summary>I already have a website. Can you still help?</summary><p>Yes. Automation, reputation and social media management all connect to the website, phone number and calendar you already have.</p></details>
+        <details><summary>Why only one business per trade?</summary><p>We work for one roofer, one plumber, one electrician in each town. That way we never compete against ourselves, and your rise to the top is our only goal in your market.</p></details>
+        <details><summary>Can you guarantee I'll be number one on Google?</summary><p>No one honestly can. We build everything Google rewards, a fast site, the right keywords, a complete business profile and steady five-star reviews, and we show you the progress every month.</p></details>
+        <details><summary>What do you need from me?</summary><p>About five minutes for a short questionnaire, your best photos if you have them, and a quick look at the design before we build. We handle the rest.</p></details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popTitle" hidden>
+  <div class="pop-card">
+    <button class="pop-x" type="button" id="popX" aria-label="Close">×</button>
+    <p class="label">Welcome aboard Space D Studios</p>
+    <h2 id="popTitle">Where are we <b>headed?</b></h2>
+    <p class="hint">Pick one and we'll start your quote right there.</p>
+    <div class="pop-opts">
+      <button class="pop-opt" type="button" data-pick="o1" style="--c:#7ab8ff"><span class="pdot"></span><span><b>Your foundation</b><small><span class="smart">Smart</span> Website, Google Business Profile and your own jingle</small></span><span class="arr">→</span></button>
+      <button class="pop-opt" type="button" data-pick="o2" style="--c:#78e3e8"><span class="pdot"></span><span><b>Custom automation software</b><small>Follow-ups, reminders and leads that handle themselves</small></span><span class="arr">→</span></button>
+      <button class="pop-opt" type="button" data-pick="o3,o4" style="--c:#ffb35c"><span class="pdot"></span><span><b>Reviews and social media</b><small>Reputation and social media management, website care included</small></span><span class="arr">→</span></button>
+    </div>
+    <button class="pop-skip" type="button" id="popSkip">Just looking around</button>
+  </div>
+</div>
+
+<div class="readline" aria-hidden="true"><i id="readLine"></i></div>
+<button class="totop" id="toTop" type="button" aria-label="Back to top"><svg class="ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" class="ring-bg"/><circle cx="26" cy="26" r="24" class="ring-fg" id="toTopRing"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<button class="musicbtn" id="musicBtn" type="button" aria-pressed="false" aria-label="Play Space D space music"><span class="disc"><svg class="note" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18.5a2.5 2.5 0 1 1-2-2.45V5.5l11-2.5v11.95A2.5 2.5 0 1 1 16 12.5V7.1L9 8.7v9.8z"/></svg><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span><span class="mlabel">Space music</span></button>
+<footer>
+  <div class="wrap">
+    <div style="display:grid;gap:14px"><img src="logo.png" alt="Space D Studios" style="height:72px;width:auto;max-width:100%" loading="lazy">
+    <p class="tagline">From the dark, <b>into orbit.</b></p></div>
+    <div class="meta">
+      <span>SPACE D STUDIOS · LOUDON, TENNESSEE</span>
+      <span class="cosmic-num">(865) 978-1210</span>
+      <span>reserve@spacedstudios.com</span>
+      <span>EXCLUSIVE: ONE BUSINESS PER TRADE</span>
+      <span class="legal-links"><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · © 2026 Space D Studios</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Starfield + nebula */
+(() => {
+  const c = document.getElementById('sky'), x = c.getContext('2d');
+  let w, h, stars = [], dpr = Math.min(devicePixelRatio || 1, 2);
+  function size(){
+    w = c.width = innerWidth * dpr; h = c.height = innerHeight * dpr;
+    const n = Math.round((innerWidth * innerHeight) / 2600);
+    stars = Array.from({length:n}, () => ({x:Math.random()*w, y:Math.random()*h, r:(Math.random()*1.2+.2)*dpr, t:Math.random()*6.28, s:Math.random()*.02+.004, z:Math.random()*.25+.05}));
+  }
+  function neb(cx, cy, r, col){
+    const g = x.createRadialGradient(cx, cy, 0, cx, cy, r);
+    g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = g; x.fillRect(0, 0, w, h);
+  }
+  let scrollY = 0;
+  addEventListener('scroll', () => { scrollY = window.scrollY; }, {passive:true});
+  function draw(){
+    x.clearRect(0, 0, w, h);
+    neb(w*.82, h*.18, w*.45, 'rgba(217,119,255,.10)');
+    neb(w*.12, h*.75, w*.5, 'rgba(120,227,232,.07)');
+    neb(w*.5, h*.5, w*.6, 'rgba(60,70,180,.08)');
+    for (const s of stars){
+      s.t += s.s;
+      const y = ((s.y - scrollY * dpr * s.z) % h + h) % h;
+      x.globalAlpha = .45 + Math.sin(s.t) * .4;
+      x.fillStyle = s.r > 1.1 * dpr ? '#f4e6c0' : '#dfe4ff';
+      x.beginPath(); x.arc(s.x, y, s.r, 0, 6.28); x.fill();
+    }
+    x.globalAlpha = 1;
+    if (!reduce){ meteors(); ufo(); requestAnimationFrame(draw); }
+  }
+
+  /* Shooting stars */
+  const shots = []; let nextShot = performance.now() + 6000;
+  function meteors(){
+    const now = performance.now();
+    if (now > nextShot){
+      const ang = (Math.PI / 180) * (20 + Math.random() * 25);
+      const sp = (9 + Math.random() * 7) * dpr;
+      shots.push({x: Math.random() * w * .9, y: Math.random() * h * .45, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, life: 1, len: (90 + Math.random() * 110) * dpr});
+      nextShot = now + 40000 + Math.random() * 20000;
+    }
+    for (let i = shots.length - 1; i >= 0; i--){
+      const m = shots[i];
+      m.x += m.vx; m.y += m.vy; m.life -= .018;
+      if (m.life <= 0){ shots.splice(i, 1); continue; }
+      const k = m.len / Math.hypot(m.vx, m.vy);
+      const tx = m.x - m.vx * k, ty = m.y - m.vy * k;
+      const g = x.createLinearGradient(m.x, m.y, tx, ty);
+      g.addColorStop(0, `rgba(255,246,216,${m.life})`);
+      g.addColorStop(.3, `rgba(244,213,141,${m.life * .5})`);
+      g.addColorStop(1, 'rgba(244,213,141,0)');
+      x.strokeStyle = g; x.lineWidth = 1.8 * dpr; x.lineCap = 'round';
+      x.beginPath(); x.moveTo(m.x, m.y); x.lineTo(tx, ty); x.stroke();
+      x.fillStyle = `rgba(255,255,255,${m.life})`;
+      x.beginPath(); x.arc(m.x, m.y, 1.8 * dpr, 0, 6.28); x.fill();
+    }
+  }
+
+  /* Little UFO that cruises across now and then */
+  let ship = null, nextShip = performance.now() + 4000;
+  let ufoOn = true;
+  try { ufoOn = localStorage.getItem('sd-ufo') !== 'off'; } catch(_) {}
+  /* Little alien that sometimes falls out of the UFO and floats down on a parachute */
+  const fallers = [];
+  function dropAlien(x, y, dir){
+    fallers.push({x, y, vx: dir * .5 * dpr, vy: .4 * dpr, rot: 0, vr: (Math.random() < .5 ? -1 : 1) * .12, t: 0, chute: false});
+  }
+  function drawFallers(){
+    for (let i = fallers.length - 1; i >= 0; i--){
+      const f = fallers[i]; f.t++;
+      if (!f.chute && f.t > 45) f.chute = true;
+      if (f.chute){
+        f.vy += (.7 * dpr - f.vy) * .05; f.vx *= .97;
+        f.rot += (Math.sin(f.t / 22) * .25 - f.rot) * .08;
+      } else { f.vy = Math.min(f.vy + .09 * dpr, 4 * dpr); f.rot = Math.sin(f.t / 7) * .7 * Math.sign(f.vr); }
+      f.x += f.vx + (f.chute ? Math.sin(f.t / 30) * .35 * dpr : 0); f.y += f.vy;
+      const sc = dpr * .75, a = f.y > h - 30 * dpr ? Math.max(0, (h - f.y) / (30 * dpr)) : 1;
+      if (f.y > h + 40 * dpr || a <= 0){ fallers.splice(i, 1); continue; }
+      x.save(); x.globalAlpha = a; x.translate(f.x, f.y); x.rotate(f.rot);
+      // parachute: a real fabric canopy with shaded panels and suspension lines
+      if (f.chute){
+        const open = Math.min(1, (f.t - 45) / 18), cy = -34 * sc, R = 17 * sc * open;
+        x.strokeStyle = 'rgba(220,226,245,.55)'; x.lineWidth = .7 * sc;
+        x.beginPath();
+        for (const px of [-R, -R * .45, R * .45, R]){ x.moveTo(px * .98, cy + 1 * sc); x.lineTo(px > 0 ? 5.5 * sc : -5.5 * sc, -2 * sc); }
+        x.stroke();
+        const gores = 6;
+        for (let k = 0; k < gores; k++){
+          const a0 = Math.PI + k * Math.PI / gores, a1 = Math.PI + (k + 1) * Math.PI / gores;
+          const g = x.createLinearGradient(Math.cos(a0) * R, cy - R, Math.cos(a1) * R, cy);
+          const base = k % 2 ? ['#f7e3a6', '#c9a24c'] : ['#e9eef9', '#9aa3c4'];
+          g.addColorStop(0, base[0]); g.addColorStop(1, base[1]);
+          x.fillStyle = g; x.beginPath(); x.moveTo(0, cy);
+          x.arc(0, cy, R, a0, a1); x.closePath(); x.fill();
+        }
+        x.fillStyle = 'rgba(10,12,28,.35)'; x.beginPath(); x.ellipse(0, cy, R, R * .18, 0, 0, Math.PI); x.fill();
+        x.strokeStyle = 'rgba(255,255,255,.35)'; x.lineWidth = .6 * sc; x.beginPath(); x.arc(0, cy, R * .96, Math.PI * 1.15, Math.PI * 1.55); x.stroke();
+      }
+      const skin = x.createLinearGradient(-6 * sc, -18 * sc, 6 * sc, 8 * sc);
+      skin.addColorStop(0, '#d5ddcf'); skin.addColorStop(.5, '#97a495'); skin.addColorStop(1, '#4b5649');
+      x.strokeStyle = '#6f7c6d'; x.lineCap = 'round';
+      // legs and arms: long and thin
+      x.lineWidth = 1.5 * sc;
+      x.beginPath(); x.moveTo(-1.6 * sc, 4 * sc); x.quadraticCurveTo(-2.6 * sc, 8 * sc, -2.2 * sc, 12 * sc); x.moveTo(1.6 * sc, 4 * sc); x.quadraticCurveTo(2.6 * sc, 8 * sc, 2.4 * sc, 12 * sc); x.stroke();
+      const armUp = f.chute ? -1 : 1;
+      x.lineWidth = 1.2 * sc;
+      x.beginPath(); x.moveTo(-2.6 * sc, -3.5 * sc); x.quadraticCurveTo(-6 * sc, (-1 + armUp * 2) * sc, -7 * sc, (2 + armUp * 3) * sc); x.moveTo(2.6 * sc, -3.5 * sc); x.quadraticCurveTo(6 * sc, (-1 + armUp * 2) * sc, 7 * sc, (2 + armUp * 3) * sc); x.stroke();
+      // torso
+      x.fillStyle = skin; x.beginPath(); x.ellipse(0, 0, 3 * sc, 5 * sc, 0, 0, 6.28); x.fill();
+      // neck
+      x.fillRect(-.7 * sc, -7 * sc, 1.4 * sc, 3 * sc);
+      // head: large, domed, narrowing to a small chin
+      x.beginPath(); x.moveTo(0, -6.5 * sc);
+      x.bezierCurveTo(-3.2 * sc, -7 * sc, -7.2 * sc, -11 * sc, -6.8 * sc, -15.5 * sc);
+      x.bezierCurveTo(-6.4 * sc, -20.5 * sc, 6.4 * sc, -20.5 * sc, 6.8 * sc, -15.5 * sc);
+      x.bezierCurveTo(7.2 * sc, -11 * sc, 3.2 * sc, -7 * sc, 0, -6.5 * sc);
+      x.fill();
+      // big black almond eyes with a wet highlight
+      x.fillStyle = '#040506';
+      x.beginPath(); x.ellipse(-2.8 * sc, -13.2 * sc, 2.6 * sc, 1.35 * sc, -.5, 0, 6.28); x.ellipse(2.8 * sc, -13.2 * sc, 2.6 * sc, 1.35 * sc, .5, 0, 6.28); x.fill();
+      x.fillStyle = 'rgba(200,240,255,.85)';
+      x.beginPath(); x.arc(-3.4 * sc, -13.7 * sc, .45 * sc, 0, 6.28); x.arc(2.2 * sc, -13.7 * sc, .45 * sc, 0, 6.28); x.fill();
+      // soft rim light
+      x.strokeStyle = 'rgba(150,235,255,.35)'; x.lineWidth = .7 * sc;
+      x.beginPath(); x.arc(0, -15 * sc, 6.6 * sc, Math.PI * 1.1, Math.PI * 1.75); x.stroke();
+      x.restore();
+    }
+  }
+  function ufo(){
+    const now = performance.now();
+    drawFallers();
+    if (!ufoOn){ ship = null; fallers.length = 0; return; }
+    if (!ship && now > nextShip){
+      const ltr = Math.random() < .5;
+      ship = {x: ltr ? -60 * dpr : w + 60 * dpr, dir: ltr ? 1 : -1, y0: h * (.05 + Math.random() * .07), t: 0, beam: Math.random() < .6, beamAt: .3 + Math.random() * .4, dropAt: Math.random() < .8 ? .2 + Math.random() * .5 : 2, dropped: false};
+    }
+    if (!ship) return;
+    const s = ship, sc = dpr * .8;
+    s.t += 1; s.x += s.dir * 1.6 * dpr;
+    const prog = s.dir > 0 ? s.x / w : 1 - s.x / w;
+    const y = s.y0 + Math.sin(s.t / 28) * 14 * dpr;
+    const tilt = Math.sin(s.t / 28 + 1.2) * .12 * s.dir;
+    if (!s.dropped && prog > s.dropAt){ s.dropped = true; dropAlien(s.x, y + 8 * dpr, s.dir); }
+    x.save(); x.translate(s.x, y); x.rotate(tilt);
+    // tractor beam for a moment mid-flight
+    if (s.beam && Math.abs(prog - s.beamAt) < .07){
+      const a = 1 - Math.abs(prog - s.beamAt) / .07;
+      const bg = x.createLinearGradient(0, 6 * sc, 0, 90 * sc);
+      bg.addColorStop(0, `rgba(120,227,232,${.45 * a})`); bg.addColorStop(1, 'rgba(120,227,232,0)');
+      x.fillStyle = bg; x.beginPath(); x.moveTo(-9 * sc, 6 * sc); x.lineTo(9 * sc, 6 * sc); x.lineTo(26 * sc, 90 * sc); x.lineTo(-26 * sc, 90 * sc); x.closePath(); x.fill();
+    }
+    // engine glow under the hull
+    const glow = x.createRadialGradient(0, 6 * sc, 0, 0, 6 * sc, 30 * sc);
+    glow.addColorStop(0, 'rgba(150,235,255,.22)'); glow.addColorStop(1, 'rgba(120,227,232,0)');
+    x.fillStyle = glow; x.beginPath(); x.ellipse(0, 6 * sc, 30 * sc, 12 * sc, 0, 0, 6.28); x.fill();
+    // lower hull (dark underside)
+    const ug = x.createLinearGradient(0, 0, 0, 10 * sc);
+    ug.addColorStop(0, '#3a3f5c'); ug.addColorStop(1, '#0c0e1c');
+    x.fillStyle = ug; x.beginPath(); x.ellipse(0, 3.5 * sc, 21 * sc, 6.5 * sc, 0, 0, Math.PI); x.fill();
+    // underside light ring
+    x.strokeStyle = 'rgba(150,235,255,.9)'; x.lineWidth = 1.4 * sc; x.shadowColor = '#78e3e8'; x.shadowBlur = 12 * sc;
+    x.beginPath(); x.ellipse(0, 6.5 * sc, 7.5 * sc, 1.8 * sc, 0, 0, 6.28); x.stroke(); x.shadowBlur = 0;
+    // main disc: brushed metal with a hard specular band
+    const hg = x.createLinearGradient(0, -6 * sc, 0, 6 * sc);
+    hg.addColorStop(0, '#f4f6ff'); hg.addColorStop(.35, '#c3c9df'); hg.addColorStop(.5, '#7d849f'); hg.addColorStop(.62, '#d7dcee'); hg.addColorStop(1, '#4a5070');
+    x.fillStyle = hg; x.beginPath(); x.ellipse(0, 1.5 * sc, 28 * sc, 5.2 * sc, 0, 0, 6.28); x.fill();
+    const sh = x.createLinearGradient(-28 * sc, 0, 28 * sc, 0);
+    sh.addColorStop(0, 'rgba(255,255,255,0)'); sh.addColorStop(.32, 'rgba(255,255,255,.75)'); sh.addColorStop(.42, 'rgba(255,255,255,0)'); sh.addColorStop(1, 'rgba(255,255,255,0)');
+    x.fillStyle = sh; x.beginPath(); x.ellipse(0, .4 * sc, 27 * sc, 2.2 * sc, 0, 0, 6.28); x.fill();
+    // panel seams
+    x.strokeStyle = 'rgba(30,34,60,.45)'; x.lineWidth = .6 * sc;
+    for (let k = -3; k <= 3; k++){ x.beginPath(); x.moveTo(k * 7 * sc, -2.5 * sc); x.lineTo(k * 8.4 * sc, 5.5 * sc); x.stroke(); }
+    // rotating rim lights (they travel around the edge)
+    for (let i = 0; i < 12; i++){
+      const a = (i / 12) * 6.28 + s.t / 22, cz = Math.sin(a);
+      if (cz < -.15) continue;
+      const lx = Math.cos(a) * 26 * sc, ly = 2.2 * sc + cz * 2.6 * sc;
+      const on = (i + Math.floor(s.t / 6)) % 3 === 0;
+      x.fillStyle = on ? '#fff6d8' : 'rgba(244,213,141,.55)';
+      if (on){ x.shadowColor = '#f4d58d'; x.shadowBlur = 10 * sc; }
+      x.beginPath(); x.arc(lx, ly, (on ? 1.3 : .9) * sc * (.7 + cz * .3), 0, 6.28); x.fill(); x.shadowBlur = 0;
+    }
+    // glass canopy with a grey pilot inside
+    x.save(); x.beginPath(); x.ellipse(0, -2.5 * sc, 11 * sc, 9 * sc, 0, Math.PI, 0); x.closePath(); x.clip();
+    const dg = x.createLinearGradient(0, -12 * sc, 0, -1 * sc);
+    dg.addColorStop(0, 'rgba(40,60,90,.9)'); dg.addColorStop(1, 'rgba(10,20,35,.95)');
+    x.fillStyle = dg; x.fillRect(-12 * sc, -12 * sc, 24 * sc, 11 * sc);
+    x.fillStyle = 'rgba(160,175,160,.85)'; x.beginPath(); x.ellipse(1 * sc, -6 * sc, 3.2 * sc, 4 * sc, 0, 0, 6.28); x.fill();
+    x.fillStyle = '#050608'; x.beginPath(); x.ellipse(-.2 * sc, -6.4 * sc, 1.1 * sc, .6 * sc, -.4, 0, 6.28); x.ellipse(2.2 * sc, -6.4 * sc, 1.1 * sc, .6 * sc, .4, 0, 6.28); x.fill();
+    const gl = x.createLinearGradient(-8 * sc, -11 * sc, 4 * sc, -2 * sc);
+    gl.addColorStop(0, 'rgba(255,255,255,.55)'); gl.addColorStop(.35, 'rgba(255,255,255,.08)'); gl.addColorStop(1, 'rgba(255,255,255,0)');
+    x.fillStyle = gl; x.fillRect(-12 * sc, -12 * sc, 24 * sc, 11 * sc);
+    x.restore();
+    x.strokeStyle = 'rgba(220,230,255,.5)'; x.lineWidth = .7 * sc; x.beginPath(); x.ellipse(0, -2.5 * sc, 11 * sc, 9 * sc, 0, Math.PI, 0); x.stroke();
+    x.restore();
+    if (s.x < -80 * dpr || s.x > w + 80 * dpr){ ship = null; nextShip = now + 14000 + Math.random() * 12000; }
+  }
+  size(); requestAnimationFrame(draw);
+  const ufoBtn = document.getElementById('ufoToggle');
+  function paintUfoBtn(){
+    ufoBtn.setAttribute('aria-pressed', ufoOn);
+    ufoBtn.querySelector('span').textContent = ufoOn ? 'UFO on' : 'UFO off';
+    ufoBtn.title = ufoOn ? 'Stop the flying saucer' : 'Let the flying saucer fly';
+  }
+  if (ufoBtn){
+    paintUfoBtn();
+    ufoBtn.addEventListener('click', () => {
+      ufoOn = !ufoOn;
+      try { localStorage.setItem('sd-ufo', ufoOn ? 'on' : 'off'); } catch(_) {}
+      if (ufoOn) nextShip = performance.now() + 1500;
+      paintUfoBtn();
+    });
+  }
+  addEventListener('resize', () => { size(); if (reduce) draw(); });
+})();
+
+/* Before / after */
+(() => {
+  const ba = document.getElementById('ba'), r = document.getElementById('baRange');
+  const au = document.getElementById('nsJingle'), btn = document.getElementById('baPlay'), btnTxt = btn.querySelector('span:last-child');
+  au.volume = .85;
+  function paint(on){
+    ba.classList.toggle('playing', on); btn.classList.toggle('playing', on);
+    btnTxt.textContent = on ? 'Stop the jingle' : 'Play the Northstar jingle';
+  }
+  function play(){ if (!au.paused) return; const p = au.play(); if (p && p.catch) p.catch(() => paint(false)); paint(true); }
+  function stop(){ if (au.paused) return; au.pause(); paint(false); }
+  au.addEventListener('ended', () => { au.currentTime = 0; paint(false); });
+  au.addEventListener('pause', () => paint(false));
+  au.addEventListener('play', () => paint(true));
+  // Slide left (toward the new site): the jingle plays. Slide right (back to the old site): it stops.
+  r.addEventListener('input', () => {
+    ba.style.setProperty('--cut', r.value + '%');
+    const v = +r.value;
+    if (v <= 45) play();
+    else if (v >= 55) stop();
+  });
+  btn.addEventListener('click', () => au.paused ? play() : stop());
+})();
+
+/* Automation timeline */
+(() => {
+  const tl = document.getElementById('tl'), items = [...tl.children];
+  let timer;
+  function play(){
+    clearInterval(timer);
+    if (reduce) return;
+    tl.classList.add('playing');
+    items.forEach(li => li.classList.remove('on'));
+    let i = 0;
+    timer = setInterval(() => {
+      items[i].classList.add('on'); i++;
+      if (i >= items.length){ clearInterval(timer); setTimeout(() => tl.classList.remove('playing'), 900); }
+    }, 650);
+  }
+  document.getElementById('tlPlay').addEventListener('click', play);
+})();
+
+/* Space D jingle player */
+(() => {
+  const au = document.getElementById('sdJingle'), btn = document.getElementById('playBtn'), ico = document.getElementById('playIco');
+  const wave = document.getElementById('wave'), time = document.getElementById('sdTime'), seek = document.getElementById('sdSeek'), now = document.getElementById('sdNow'), dur = document.getElementById('sdDur');
+  let dragging = false;
+  for (let i = 0; i < 36; i++) wave.appendChild(document.createElement('i'));
+  const bars = [...wave.children];
+  const PLAY = '<path d="M5 3l12 7-12 7z" fill="currentColor"/>', STOP = '<rect x="4" y="3" width="4" height="14" fill="currentColor"/><rect x="12" y="3" width="4" height="14" fill="currentColor"/>';
+  let ctx, an, data, raf;
+  const fmt = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+  function tick(){
+    const d = au.duration || 30;
+    paintSeek();
+    if (an){ an.getByteFrequencyData(data); bars.forEach((b, i) => b.style.height = Math.max(12, data[(i * 2) % data.length] / 2.55) + '%'); }
+    else bars.forEach((b, i) => b.style.height = (25 + Math.abs(Math.sin(au.currentTime * 6 + i)) * 60) + '%');
+    raf = requestAnimationFrame(tick);
+  }
+  function paintSeek(){ const d = au.duration || 30; if (!dragging) seek.value = au.currentTime; seek.max = d; seek.style.setProperty('--p', (au.currentTime / d * 100) + '%'); now.textContent = fmt(au.currentTime); time.textContent = fmt(Math.max(0, d - au.currentTime)); }
+  function reset(){ cancelAnimationFrame(raf); ico.innerHTML = PLAY; btn.setAttribute('aria-label', 'Play the Space D jingle'); bars.forEach(b => b.style.height = '20%'); }
+  btn.addEventListener('click', () => {
+    if (!au.paused){ au.pause(); return; }
+    try {
+      if (!ctx){ const AC = window.AudioContext || window.webkitAudioContext; ctx = new AC(); const src = ctx.createMediaElementSource(au); an = ctx.createAnalyser(); an.fftSize = 128; data = new Uint8Array(an.frequencyBinCount); src.connect(an); an.connect(ctx.destination); }
+      if (ctx.state === 'suspended') ctx.resume();
+    } catch(_) { an = null; }
+    const p = au.play(); if (p && p.catch) p.catch(reset);
+  });
+  au.addEventListener('play', () => { ico.innerHTML = STOP; btn.setAttribute('aria-label', 'Pause the Space D jingle'); tick(); });
+  au.addEventListener('pause', reset);
+  au.addEventListener('ended', () => { au.currentTime = 0; paintSeek(); reset(); });
+  au.addEventListener('loadedmetadata', () => { dur.textContent = fmt(au.duration); paintSeek(); });
+  au.addEventListener('timeupdate', () => { if (au.paused) paintSeek(); });
+  const jump = sec => { au.currentTime = Math.max(0, Math.min((au.duration || 30) - .05, au.currentTime + sec)); paintSeek(); };
+  document.getElementById('sdBack').addEventListener('click', () => jump(-10));
+  document.getElementById('sdFwd').addEventListener('click', () => jump(10));
+  seek.addEventListener('input', () => { dragging = true; au.currentTime = +seek.value; paintSeek(); });
+  seek.addEventListener('change', () => { dragging = false; });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !au.paused){ au.pause(); au.currentTime = 0; paintSeek(); } });
+})();
+
+/* Reputation ranking */
+(() => {
+  const ol = document.getElementById('ranks'), lbl = document.getElementById('monthLbl');
+  const biz = [
+    {n:'Tinsel Town Lights', r:'4.6', c:212},
+    {n:'Brightway Holiday Decor', r:'4.5', c:148},
+    {n:'Northstar Holiday Lighting', r:'4.9', c:0, me:true},
+    {n:'Evergreen Light Co.', r:'4.7', c:96},
+    {n:'North Pole Installers', r:'4.4', c:71},
+    {n:'Merry & Bright Lighting', r:'4.6', c:58}
+  ];
+  const lis = biz.map(b => { const li = document.createElement('li'); if (b.me) li.className = 'me'; ol.appendChild(li); return li; });
+  const meReviews = [9, 26, 61, 104, 168, 231];
+  function render(month){
+    const me = biz.find(b => b.me); me.c = meReviews[month - 1];
+    const order = [...biz].sort((a,b) => (b.c * +b.r) - (a.c * +a.r));
+    biz.forEach((b, i) => {
+      const pos = order.indexOf(b);
+      lis[i].style.top = (pos * (matchMedia('(max-width:560px)').matches ? 64 : 52)) + 'px';
+      lis[i].innerHTML = `<span class="n">${pos + 1}</span><span class="nm">${b.n}</span><span class="s"><em>★★★★★</em> ${b.r} (${b.c})</span>`;
+    });
+    lbl.textContent = 'Month ' + month;
+  }
+  render(6);
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => render(+lbl.textContent.replace(/\D/g,'') || 6), 150); });
+  let tm;
+  document.getElementById('rankPlay').addEventListener('click', () => {
+    clearInterval(tm); let m = 1; render(m);
+    tm = setInterval(() => { m++; render(m); if (m >= 6) clearInterval(tm); }, reduce ? 0 : 900);
+  });
+})();
+
+/* Quote form */
+(() => {
+  const f = document.getElementById('qform'), steps = [...f.querySelectorAll('.step')];
+  const dots = [...f.querySelectorAll('.steps i')], back = document.getElementById('back'), next = document.getElementById('next'), err = document.getElementById('err');
+  let cur = 0;
+  function show(i){
+    cur = i; steps.forEach((s, k) => s.hidden = k !== i);
+    dots.forEach((d, k) => d.classList.toggle('on', k <= Math.min(i, 3)));
+    back.hidden = i === 0 || i === 4; next.hidden = i === 4;
+    next.textContent = i === 3 ? 'Send my request →' : 'Continue →'; err.textContent = '';
+  }
+  function check(i){
+    if (i === 0 && !f.querySelector('[name=svc]:checked')) return 'Pick at least one service to continue.';
+    if (i === 1 && (!f.biz.value.trim() || !f.town.value.trim())) return 'Add your business name and town so we can check your trade is open.';
+    if (i === 3){
+      if (!f.nm.value.trim()) return 'Add your name so we know who to ask for.';
+      if (!f.ph.value.trim() && !/^\S+@\S+\.\S+$/.test(f.em.value)) return 'Add a phone number or a valid email so we can reach you.';
+    }
+    return '';
+  }
+  /* Sends the request to Jotform form 263377816875070 ("Launch My Quote") */
+  const JF = '263377816875070';
+  function sendToJotform(){
+    const fd = new FormData();
+    fd.append('formID', JF);
+    f.querySelectorAll('[name=svc]:checked').forEach(c => fd.append('q2_q2_checkbox0[]', c.value));
+    fd.append('q3_q3_textbox1', f.biz.value.trim());
+    fd.append('q4_q4_textbox2', f.trade.value.trim());
+    fd.append('q5_q5_textbox3', f.town.value.trim());
+    fd.append('q6_q6_radio4', (f.querySelector('[name=plan]:checked') || {}).value || 'Not sure yet');
+    fd.append('q7_q7_textbox5', f.nm.value.trim());
+    fd.append('q8_q8_textbox6', f.ph.value.trim());
+    fd.append('q9_q9_email7', f.em.value.trim());
+    fd.append('q10_q10_textarea8', f.nt.value.trim());
+    fd.append('simple_spc', JF + '-' + JF);
+    const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 12000));
+    return Promise.race([fetch('https://submit.jotform.com/submit/' + JF, { method: 'POST', mode: 'no-cors', body: fd }), timeout]);
+  }
+  let sending = false;
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (sending) return;
+    const m = check(cur); if (m){ err.textContent = m; return; }
+    if (cur === 3){
+      sending = true; next.disabled = true; next.textContent = 'Sending…';
+      let ok = true;
+      try { await sendToJotform(); } catch(_) { ok = false; }
+      sending = false; next.disabled = false;
+      document.getElementById('sentTitle').textContent = ok ? 'Your request is in 🚀' : "We couldn't send it just now";
+      document.getElementById('sentHint').textContent = ok ? "Thanks! We reply within one business day. Here's what you sent:" : "Your connection dropped. Email these details to us and we'll take it from there.";
+      document.getElementById('mailLine').hidden = ok;
+      const svcs = [...f.querySelectorAll('[name=svc]:checked')].map(x => x.value).join(', ');
+      const plan = (f.querySelector('[name=plan]:checked') || {}).value || 'Not sure yet';
+      const rows = [['Services', svcs], ['Business', f.biz.value], ['Trade', f.trade.value + ' · ' + f.town.value], ['Plan', plan], ['Name', f.nm.value], ['Reach me at', [f.ph.value, f.em.value].filter(Boolean).join(' · ')]]; if (f.nt.value.trim()) rows.push(['Notes', f.nt.value.trim()]);
+      const s = document.getElementById('summary'); s.innerHTML = '';
+      rows.forEach(([k, v]) => { const d = document.createElement('div'); const a = document.createElement('span'); a.textContent = k; const b = document.createElement('b'); b.textContent = v; d.append(a, b); s.append(d); });
+    }
+    show(cur + 1);
+  });
+  back.addEventListener('click', () => show(cur - 1));
+  document.getElementById('copyBtn').addEventListener('click', e => {
+    const b = e.currentTarget, done = () => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy email', 1600); };
+    const sel = () => { const r = document.createRange(); r.selectNodeContents(document.getElementById('mail')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected, press copy'; };
+    try { navigator.clipboard.writeText('reserve@spacedstudios.com').then(done, sel); } catch(_) { sel(); }
+  });
+  show(0);
+})();
+
+/* Welcome pop-up: shows once per visit, after a short delay */
+(() => {
+  const pop = document.getElementById('pop');
+  let seen = false, lastFocus;
+  try { seen = sessionStorage.getItem('sd-pop') === '1'; } catch(_) {}
+  function open(){
+    lastFocus = document.activeElement; pop.hidden = false;
+    document.body.style.overflow = 'hidden';
+    pop.querySelector('.pop-opt').focus();
+    try { sessionStorage.setItem('sd-pop','1'); } catch(_) {}
+  }
+  function close(){
+    pop.hidden = true; document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  pop.querySelectorAll('.pop-opt').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#qform [name=svc]').forEach(c => c.checked = false);
+    b.dataset.pick.split(',').forEach(id => { const c = document.getElementById(id); if (c) c.checked = true; });
+    close();
+    document.getElementById('quote').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
+  }));
+  document.getElementById('popX').addEventListener('click', close);
+  document.getElementById('popSkip').addEventListener('click', close);
+  pop.addEventListener('click', e => { if (e.target === pop) close(); });
+  addEventListener('keydown', e => {
+    if (pop.hidden) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'Tab'){
+      const f = [...pop.querySelectorAll('button')], i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0){ e.preventDefault(); f[f.length-1].focus(); }
+      else if (!e.shiftKey && i === f.length-1){ e.preventDefault(); f[0].focus(); }
+    }
+  });
+  window.showWelcome = open;
+  if (!seen) setTimeout(open, 1800);
+})();
+
+/* Respect reduced motion for the planet spin */
+if (reduce) document.querySelectorAll('svg.planet').forEach(function pauseSpin(svg){ try { svg.pauseAnimations(); } catch(_) {} });
+
+/* Social post: beating heart, climbing likes and calls */
+(() => {
+  const box = document.getElementById('pimg'); if (!box) return;
+  const pop = document.getElementById('callpop');
+  const likeN = document.getElementById('likeN'), callN = document.getElementById('callN'), likeBtn = document.getElementById('likeBtn');
+  let likes = 184, calls = 0, timer = null, visible = false, ticks = 0;
+  function addLike(n){ likes += n; likeN.textContent = likes; likeBtn.classList.add('bump'); setTimeout(() => likeBtn.classList.remove('bump'), 250); }
+  function tick(){
+    if (!visible) return;
+    addLike(1 + Math.floor(Math.random() * 3));
+    if (calls < 12 && ++ticks % 4 === 2){ calls++; callN.textContent = calls; pop.classList.remove('go'); void pop.offsetWidth; pop.classList.add('go'); }
+    timer = setTimeout(tick, 700 + Math.random() * 900);
+  }
+  likeBtn.addEventListener('click', () => addLike(1));
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(es => es.forEach(e => {
+      visible = e.isIntersecting; clearTimeout(timer);
+      likeBtn.classList.toggle('beat', visible && !reduce);
+      if (visible) timer = setTimeout(tick, 400);
+    }), { threshold: .35 }).observe(box);
+  }
+})();
+
+/* Inside the preview frame, new tabs are blocked: hand outside links to the preview bar instead */
+(() => {
+  if (window.parent === window) return;
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]'); if (!a) return;
+    const href = a.getAttribute('href') || '';
+    if (/^https?:/i.test(href) || a.target === '_blank'){
+      e.preventDefault();
+      try { parent.postMessage({ type: 'sd-open', url: a.href, label: (a.closest('.proj') && a.closest('.proj').querySelector('h3') ? a.closest('.proj').querySelector('h3').textContent : a.textContent).trim() }, '*'); } catch(_) {}
+    }
+  }, true);
+})();
+
+/* string of Christmas lights across the flagship card: C9-style glass bulbs on a twisted green wire */
+(() => {
+  const box = document.querySelector('.xlights'); if (!box) return;
+  const cols = [['#ff3b3b','#ffd2c8','#b30000'],['#ffcc33','#fff6cf','#c98a00'],['#22d36b','#d6ffe6','#0a7a37'],['#3d8bff','#dbe9ff','#0b3fa8'],['#ff8a1f','#ffe3c4','#b34d00'],['#c45bff','#f1dcff','#6d14a8']];
+  function draw(){
+    const W = Math.max(300, box.clientWidth), H = 92, gap = W < 600 ? 52 : 62, n = Math.max(6, Math.round(W / gap)), step = W / n;
+    let defs = '<filter id="xglow" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="7"/></filter>';
+    cols.forEach((c, k) => {
+      defs += `<radialGradient id="xb${k}" cx="38%" cy="70%" r="75%"><stop offset="0" stop-color="${c[1]}"/><stop offset=".35" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient>`;
+    });
+    defs += '<linearGradient id="xsock" x1="0" x2="1"><stop offset="0" stop-color="#0d3b1f"/><stop offset=".45" stop-color="#2f7a46"/><stop offset="1" stop-color="#0a2a16"/></linearGradient>';
+    // wire: two twisted strands sagging between hooks
+    const sag = 16, y0 = 8;
+    let w1 = `M0 ${y0}`, w2 = `M0 ${y0 + 2}`;
+    const pts = [];
+    for (let i = 0; i < n; i++) {
+      const x0 = i * step, x1 = (i + 1) * step, mx = (x0 + x1) / 2;
+      w1 += ` Q${mx} ${y0 + sag * 2} ${x1} ${y0}`;
+      w2 += ` Q${mx} ${y0 + sag * 2 + 3} ${x1} ${y0 + 2}`;
+      pts.push(mx);
+    }
+    let bulbs = '';
+    pts.forEach((x, i) => {
+      const k = i % cols.length, c = cols[k], y = y0 + sag + 1;
+      const tw = (2.2 + (i * 0.73 % 1.6)).toFixed(2), dl = (-(i * 0.41 % 3)).toFixed(2), sw = (3.6 + (i % 3) * 0.5).toFixed(2);
+      bulbs += `<g class="xb" style="transform-origin:${x}px ${y}px;animation-duration:${sw}s;animation-delay:${dl}s">
+        <ellipse class="halo" cx="${x}" cy="${y + 26}" rx="16" ry="20" fill="${c[0]}" filter="url(#xglow)" style="animation-duration:${tw}s;animation-delay:${dl}s"/>
+        <path d="M${x - 5} ${y} h10 l1 3 h-12 z M${x - 6} ${y + 3} h12 v9 h-12 z" fill="url(#xsock)"/>
+        <path d="M${x - 6} ${y + 5.5} h12 M${x - 6} ${y + 8.5} h12" stroke="#0a2a16" stroke-width=".8"/>
+        <path class="glass" d="M${x - 6} ${y + 12} C${x - 11} ${y + 18} ${x - 10} ${y + 30} ${x} ${y + 40} C${x + 10} ${y + 30} ${x + 11} ${y + 18} ${x + 6} ${y + 12} Z" fill="url(#xb${k})" style="animation-duration:${tw}s;animation-delay:${dl}s"/>
+        <path d="M${x - 4} ${y + 16} C${x - 7} ${y + 21} ${x - 6} ${y + 27} ${x - 2.5} ${y + 31}" stroke="rgba(255,255,255,.75)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <circle cx="${x + 2.5}" cy="${y + 34}" r="1.2" fill="rgba(255,255,255,.55)"/>
+      </g>`;
+    });
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><defs>${defs}</defs>
+      <path d="${w1}" fill="none" stroke="#123d22" stroke-width="2.6"/>
+      <path d="${w2}" fill="none" stroke="#2a6b3c" stroke-width="1.6" stroke-dasharray="5 4"/>
+      ${bulbs}</svg>`;
+  }
+  draw(); let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(draw, 150); });
+})();
+
+/* slow falling snow inside the Christmas card */
+(() => {
+  const cv = document.querySelector('.xsnow'); if (!cv) return;
+  const card = cv.parentElement, ctx = cv.getContext('2d');
+  const reduce = false; /* snow always falls, by request */
+  let W = 0, H = 0, dpr = 1, flakes = [];
+  function size(){
+    dpr = Math.min(2, devicePixelRatio || 1); W = card.clientWidth; H = card.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(W * H / 9000);
+    flakes = Array.from({length: n}, () => mk(true));
+  }
+  function mk(any){
+    const r = Math.random() * 2.2 + 0.6;
+    return { x: Math.random() * W, y: any ? Math.random() * H : -6, r,
+      vy: 0.18 + r * 0.12, ph: Math.random() * 6.28, amp: 0.25 + Math.random() * 0.45, a: 0.35 + Math.random() * 0.5 };
+  }
+  function draw(){
+    ctx.clearRect(0, 0, W, H);
+    for (const f of flakes){
+      if (!reduce){ f.y += f.vy; f.ph += 0.012; f.x += Math.sin(f.ph) * f.amp; }
+      if (f.y > H + 6) Object.assign(f, mk(false));
+      if (f.x < -6) f.x = W + 6; else if (f.x > W + 6) f.x = -6;
+      ctx.globalAlpha = f.a; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283);
+      ctx.fillStyle = '#fff'; ctx.shadowColor = 'rgba(255,255,255,.8)'; ctx.shadowBlur = f.r * 3; ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  function loop(){ try { draw(); } catch(_) {} requestAnimationFrame(loop); }
+  size(); draw(); loop();
+  if ('ResizeObserver' in window) new ResizeObserver(() => { if (card.clientWidth !== W || card.clientHeight !== H) size(); }).observe(card);
+  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { size(); draw(); }, 150); });
+})();
+
+/* phone and iPad menu */
+(() => {
+  const nav = document.querySelector('header.nav'), b = document.getElementById('menuBtn'); if (!nav || !b) return;
+  const set = o => { nav.classList.toggle('open', o); b.setAttribute('aria-expanded', o); b.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); };
+  b.addEventListener('click', e => { e.stopPropagation(); set(!nav.classList.contains('open')); });
+  nav.querySelectorAll('ul a').forEach(a => a.addEventListener('click', () => set(false)));
+  document.addEventListener('click', e => { if (!nav.contains(e.target)) set(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+  addEventListener('resize', () => { if (innerWidth > 900) set(false); });
+})();
+
+/* back to top button */
+(() => {
+  const b = document.getElementById('toTop'); if (!b) return;
+  const ring = document.getElementById('toTopRing'), line = document.getElementById('readLine');
+  const on = () => {
+    b.classList.toggle('show', scrollY > 600);
+    const max = document.documentElement.scrollHeight - innerHeight, pct = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    if (ring) ring.style.strokeDashoffset = (150.8 * (1 - pct)).toFixed(1);
+    if (line) line.style.transform = 'scaleX(' + pct.toFixed(4) + ')';
+    b.setAttribute('aria-label', 'Back to top (' + Math.round(pct * 100) + '% down the page)');
+  };
+  addEventListener('scroll', on, {passive: true}); addEventListener('resize', on); on();
+  b.addEventListener('click', () => scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}));
+})();
+
+/* Space music: keeps playing between pages (in the preview the shell plays it; on its own, the page resumes where it left off) */
+(() => {
+  const btn = document.getElementById('musicBtn'); if (!btn) return;
+  const lbl = btn.querySelector('.mlabel');
+  const show = on => { btn.classList.toggle('on', on); btn.classList.remove('nudge'); btn.setAttribute('aria-pressed', on); btn.setAttribute('aria-label', (on ? 'Pause' : 'Play') + ' Space D space music'); if (lbl) lbl.textContent = on ? 'Now playing' : 'Space music'; };
+  let mode = 'local', audio = null;
+  const KEY = 'sd-music';
+  const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify({ playing: audio && !audio.paused, t: audio ? audio.currentTime : 0 })); } catch(_) {} };
+  function local(){
+    if (audio) return audio;
+    audio = new Audio('into-orbit.mp3'); audio.loop = true; audio.volume = 0.55;
+    audio.addEventListener('play', () => { show(true); save(); }); audio.addEventListener('pause', () => { show(false); save(); });
+    addEventListener('pagehide', save); setInterval(() => { if (!audio.paused) save(); }, 2000);
+    return audio;
+  }
+  function toggle(){
+    if (mode === 'shell') { parent.postMessage({ type: 'sd-music', cmd: 'toggle' }, '*'); return; }
+    const a = local(); if (a.paused) a.play().catch(() => {}); else a.pause();
+  }
+  btn.addEventListener('click', toggle);
+  /* pause the space music while a jingle or tour video plays */
+  document.addEventListener('play', e => {
+    if (audio && e.target === audio) return;
+    if (mode === 'shell') parent.postMessage({ type: 'sd-music', cmd: 'pause' }, '*'); else if (audio) audio.pause();
+  }, true);
+  addEventListener('message', e => { const d = e.data; if (d && d.type === 'sd-music-state') { mode = 'shell'; show(!!d.playing); } });
+  if (window.parent !== window) { try { parent.postMessage({ type: 'sd-music', cmd: 'hello' }, '*'); } catch(_) {} }
+  setTimeout(() => {
+    if (mode === 'shell') return;
+    let st = null; try { st = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch(_) {}
+    if (st && st.playing) {
+      const a = local(); a.currentTime = st.t || 0;
+      a.play().catch(() => { btn.classList.add('nudge'); if (lbl) lbl.textContent = 'Tap to resume'; });
+    }
+  }, 350);
+})();
+</script>
+
+</body>
+</html>

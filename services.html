@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="sd-shell" content="1">
+<script>/* open pages inside the site shell so the music keeps playing */(function(){try{if(window.top===window&&!/[?&]noshell\b/.test(location.search)&&document.querySelector('meta[name="sd-shell"]')){var f=location.pathname.split('/').pop()||'home.html',a=location.hash.slice(1);location.replace('index.html#p='+encodeURIComponent(f)+(a?'&a='+encodeURIComponent(a):''));}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Space D Studios · Services</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -521,9 +523,9 @@ img{max-width:100%}
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="Space D Studios home"><img src="logo.png" alt="Space D Studios" width="160" height="52"></a>
+    <a class="brand" href="home.html" aria-label="Space D Studios home"><img src="logo.png" alt="Space D Studios" width="160" height="52"></a>
     <ul id="navLinks">
-      <li><a href="index.html">Home</a></li>
+      <li><a href="home.html">Home</a></li>
       <li><a href="services.html" aria-current="page">Services</a></li>
       <li><a href="jingles.html">Jingles</a></li>
       <li><a href="portfolio.html">Portfolio</a></li>
@@ -532,7 +534,7 @@ img{max-width:100%}
     <div class="row" style="gap:10px;flex-wrap:nowrap">
       <button class="ufo-toggle" id="ufoToggle" type="button" aria-pressed="true"><svg width="22" height="14" viewBox="0 0 44 28" aria-hidden="true"><path d="M13 13a9 9 0 0 1 18 0z" fill="#9fe9ee"/><ellipse cx="22" cy="16" rx="21" ry="6" fill="#8a91b8"/><circle cx="12" cy="16.5" r="1.6" fill="#f4d58d"/><circle cx="22" cy="17" r="1.6" fill="#f4d58d"/><circle cx="32" cy="16.5" r="1.6" fill="#f4d58d"/><path class="beam" d="M17 21h10l5 7H12z" fill="#78e3e8" opacity=".5"/></svg><span>UFO on</span></button>
       <a class="btn navphone" href="tel:+18659781210" aria-label="Call (865) 978-1210" title="Call (865) 978-1210"><svg class="dish" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-linecap="round"><path d="M4.5 9.5a7.2 7.2 0 0 0 10 10z" fill="rgba(120,227,232,.25)" stroke="#dffbfd" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.5 14.5l3.2-3.2" stroke="#dffbfd" stroke-width="1.6"/><circle cx="13.2" cy="10.8" r="1.3" fill="#f4d58d"/><path d="M8 19.6l-2.2 2.6h5.6" stroke="#dffbfd" stroke-width="1.6"/><path class="w w1" d="M15.6 8.4a3.4 3.4 0 0 1 0 4.8" stroke="#78e3e8" stroke-width="1.6" transform="rotate(-45 15.6 10.8)"/><path class="w w2" d="M17.6 6.4a6.2 6.2 0 0 1 0 8.8" stroke="#78e3e8" stroke-width="1.6" transform="rotate(-45 17.6 10.8)"/><path class="w w3" d="M19.6 4.4a9 9 0 0 1 0 12.8" stroke="#78e3e8" stroke-width="1.6" transform="rotate(-45 19.6 10.8)"/></svg><span>(865) 978-1210</span></a>
-      <a class="btn gold launch" href="index.html#quote"><span class="rk" aria-hidden="true"><svg width="18" height="22" viewBox="0 0 18 22"><path class="flame" d="M6.4 16.5 9 22l2.6-5.5z" fill="#ff8a3d"/><path class="flame f2" d="M7.6 16.5 9 19.6l1.4-3.1z" fill="#fff2b0"/><path d="M9 1c3 2.2 4.2 5.6 4 9.6l2.4 2.6v3l-3.2-1.6H5.8L2.6 16.2v-3L5 10.6C4.8 6.6 6 3.2 9 1z" fill="#1a1405"/><circle cx="9" cy="8" r="1.7" fill="#78e3e8"/></svg></span><span class="full">Launch my quote</span><span class="short">Launch</span></a>
+      <a class="btn gold launch" href="home.html#quote"><span class="rk" aria-hidden="true"><svg width="18" height="22" viewBox="0 0 18 22"><path class="flame" d="M6.4 16.5 9 22l2.6-5.5z" fill="#ff8a3d"/><path class="flame f2" d="M7.6 16.5 9 19.6l1.4-3.1z" fill="#fff2b0"/><path d="M9 1c3 2.2 4.2 5.6 4 9.6l2.4 2.6v3l-3.2-1.6H5.8L2.6 16.2v-3L5 10.6C4.8 6.6 6 3.2 9 1z" fill="#1a1405"/><circle cx="9" cy="8" r="1.7" fill="#78e3e8"/></svg></span><span class="full">Launch my quote</span><span class="short">Launch</span></a>
       <button class="menubtn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><i></i></button>
     </div>
   </div>
@@ -540,7 +542,7 @@ img{max-width:100%}
 <main id="top">
   <section class="svc-hero">
     <div class="wrap">
-      <a class="back" href="index.html">← Back to home</a>
+      <a class="back" href="home.html">← Back to home</a>
       <p class="label" style="margin-top:22px">Services · Five orbits</p>
       <h1>Every orbit we offer, <b>explained.</b></h1>
       <p class="lede">Websites, automation, your own song, reviews and social media. Each one works on its own or together, and every one comes with a real person who knows your business. Every website build comes with your own song.</p>
@@ -564,7 +566,7 @@ img{max-width:100%}
         <p class="desc">Most small-business websites are a digital business card. Ours are built to do a salesperson's job: answer questions, give a price, and book the work, any time of day.</p>
         
         <p class="price-line"><span class="smart">Smart</span> Websites starting at <b>$1,399</b></p>
-        <a class="btn gold" href="index.html#quote">Get a quote</a>
+        <a class="btn gold" href="home.html#quote">Get a quote</a>
       </div>
       <div class="svc-col"><p class="label">Your website</p><ul class="checks"><li>Designed and built by hand for your business, no templates</li><li>Fast and made for phones first, with tap-to-call</li><li>A tool your customers actually use: an instant quote, booking or a deposit</li><li>Pages for your main services and the towns you serve</li><li>Quote requests sent straight to your phone</li><li>Hosting, security and updates handled for you</li></ul></div>
       <div class="svc-col"><p class="label">Built to win the job</p><ul class="checks"><li>Clear prices and service pages customers understand</li><li>Your best photos, reviews and work front and center</li><li>A design that looks as good as the work you do</li><li>Your own song, free with every build</li><li>Ready for custom automation whenever you want it</li></ul></div>
@@ -612,7 +614,7 @@ img{max-width:100%}
           </div>
           <p class="note" style="color:var(--star)">Every website includes your own custom jingle.</p>
           <p class="note" id="extraNote" hidden>Custom tools are quoted after a quick look at what you need.</p>
-          <a class="btn gold" href="index.html#quote" style="justify-content:center">Get my exact quote</a>
+          <a class="btn gold" href="home.html#quote" style="justify-content:center">Get my exact quote</a>
           <p class="note"><b style="color:var(--ink)">Prices are for simple builds.</b> These starting prices cover straightforward pages with a contact form. Custom tools, booking, payments or an online store cost more, and we'll quote them after a quick look.</p>
         </div>
       </div>
@@ -664,7 +666,7 @@ img{max-width:100%}
             <p class="bigprice" style="font-size:44px"><span id="mTotal">$0</span><small class="note" style="font-size:15px;margin-left:8px">a month</small></p>
             <div class="summary" id="mLines" style="margin:0"></div>
             <p class="note" id="mNote"></p>
-            <a class="btn gold" href="index.html#quote" style="justify-content:center">Get started</a>
+            <a class="btn gold" href="home.html#quote" style="justify-content:center">Get started</a>
           </div>
         </div>
         <p class="note" style="margin-top:18px">Bigger projects, like new pages or new features, are quoted before we start.</p>
@@ -681,7 +683,7 @@ img{max-width:100%}
         <p class="desc">Every business has jobs that eat the day: calling people back, chasing quotes, sending reminders, typing the same answers over and over. We build software around the way you already work, so those jobs happen on their own and you get your evenings back.</p>
         <p class="callout"><strong>Already have a website?</strong>No problem. Automation works on its own. We connect it to your current site's contact form, your phone number and your calendar, so every lead still flows into your instant replies, follow-ups and reminders. Your website stays exactly as it is.</p>
         <p class="price-line"><b>$299</b> a month, website care included</p>
-        <a class="btn gold" href="index.html#quote">Get started</a> <a class="btn" href="index.html#autopilot">See it in action</a>
+        <a class="btn gold" href="home.html#quote">Get started</a> <a class="btn" href="home.html#autopilot">See it in action</a>
       </div>
       <div class="svc-col"><p class="label">What it handles</p><ul class="checks"><li>Instant text-back when you miss a call, so a missed call isn't a lost job</li><li>An instant reply to every new quote request</li><li>Follow-ups on quotes that went quiet</li><li>Appointment reminders by text and email</li><li>Answers to the questions you get every day, sent for you</li></ul></div>
       <div class="svc-col"><p class="label">How it's built</p><ul class="checks"><li>Built around your business, not a one-size-fits-all template</li><li>One place to see every lead, from new to booked to paid</li><li>Connects to tools you already use, like your calendar, QuickBooks or Square</li><li>Works from your phone, wherever you are</li><li>We set it up, test it and keep it running</li></ul></div>
@@ -715,7 +717,7 @@ img{max-width:100%}
         <p class="desc">Most happy customers never think to leave a review. We ask every one of them at the right moment, keep an eye on every new review, and help you answer each one, so the next customer who searches picks you.</p>
         
         <p class="price-line">Starting at <b>$499</b> a month, website care included</p>
-        <a class="btn gold" href="index.html#quote">Get started</a> <a class="btn" href="index.html#reviews">Watch them roll in</a>
+        <a class="btn gold" href="home.html#quote">Get started</a> <a class="btn" href="home.html#reviews">Watch them roll in</a>
       </div>
       <div class="svc-col"><p class="label">What it handles</p><ul class="checks"><li>A review request sent after every finished job</li><li>A friendly reminder if they forget</li><li>Every new review sent straight to your phone</li><li>Replies written for you to approve with one tap</li><li>Your best reviews shown on your website</li></ul></div>
       <div class="svc-col"><p class="label">Why it matters</p><ul class="checks"><li>More recent five-star reviews than the competition</li><li>Every review answered, good or bad</li><li>Steady reviews help you climb in local search</li><li>Unhappy customers heard quickly, so you can make it right</li><li>Website care included at no extra cost</li></ul></div>
@@ -732,7 +734,7 @@ img{max-width:100%}
         <p class="desc">We plan, write and post for you, using your real jobs, your photos and your song, so your pages stay active and neighbors see your work without it taking up your evenings.</p>
         
         <p class="price-line">Starting at <b>$499</b> a month, website care included</p>
-        <a class="btn gold" href="index.html#quote">Get started</a> <a class="btn" href="index.html#social">See a post</a>
+        <a class="btn gold" href="home.html#quote">Get started</a> <a class="btn" href="home.html#social">See a post</a>
       </div>
       <div class="svc-col"><p class="label">What it handles</p><ul class="checks"><li>Posts planned and written for you every month</li><li>Your real jobs, photos and before-and-afters</li><li>Short videos with your jingle</li><li>Posted to Facebook, Instagram and your Google profile</li><li>Comments and messages kept an eye on</li></ul></div>
       <div class="svc-col"><p class="label">How it works</p><ul class="checks"><li>You approve the month before anything goes out</li><li>Send photos from your phone as you work</li><li>Every post points people to call or get a quote</li><li>A simple monthly report of what worked</li><li>Website care included at no extra cost</li></ul></div>
@@ -741,7 +743,7 @@ img{max-width:100%}
   </section>
   <section style="padding-block:24px 96px">
     <div class="wrap">
-      <div class="cta-bar"><p>Not sure what you need? <em>Tell us about your business</em> and we'll recommend a plan.</p><a class="btn gold" href="index.html#quote">Get a quote</a></div>
+      <div class="cta-bar"><p>Not sure what you need? <em>Tell us about your business</em> and we'll recommend a plan.</p><a class="btn gold" href="home.html#quote">Get a quote</a></div>
     </div>
   </section>
 </main>
