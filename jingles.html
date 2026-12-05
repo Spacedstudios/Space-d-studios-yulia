@@ -411,15 +411,15 @@ footer .legal-links a:hover{color:var(--star)}
 /* Space music button: round, matches the back-to-top button */
 .musicbtn{position:fixed;left:max(18px,calc(env(safe-area-inset-left,0px) + 14px));bottom:max(18px,calc(env(safe-area-inset-bottom,0px) + 14px));z-index:90;width:52px;height:52px;padding:0;border-radius:50%;border:1px solid var(--star);background:rgba(11,13,34,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--star);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 18px rgba(244,213,141,.25);transition:background .2s,box-shadow .3s}
 .musicbtn:hover{background:rgba(244,213,141,.18)}
-.musicbtn .disc{display:grid;place-items:center}
-.musicbtn .disc svg{width:22px;height:22px}
+.musicbtn .mb-disc{display:grid;place-items:center}
+.musicbtn .mb-disc svg{width:22px;height:22px}
 .musicbtn .mlabel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.musicbtn .bars{display:none;gap:3px;align-items:flex-end;height:18px}
-.musicbtn .bars i{width:3px;border-radius:2px;background:var(--star);animation:mbar 1s ease-in-out infinite alternate}
-.musicbtn .bars i:nth-child(2){animation-delay:-.35s}.musicbtn .bars i:nth-child(3){animation-delay:-.7s}.musicbtn .bars i:nth-child(4){animation-delay:-.2s}
+.musicbtn .mb-bars{display:none;gap:3px;align-items:flex-end;height:18px}
+.musicbtn .mb-bars i{width:3px;border-radius:2px;background:var(--star);animation:mbar 1s ease-in-out infinite alternate}
+.musicbtn .mb-bars i:nth-child(2){animation-delay:-.35s}.musicbtn .mb-bars i:nth-child(3){animation-delay:-.7s}.musicbtn .mb-bars i:nth-child(4){animation-delay:-.2s}
 @keyframes mbar{from{height:4px}to{height:18px}}
-.musicbtn.on .bars{display:flex}
-.musicbtn.on .note{display:none}
+.musicbtn.on .mb-bars{display:flex}
+.musicbtn.on .mb-note{display:none}
 .musicbtn.on{animation:mglow 2.4s ease-in-out infinite}
 @keyframes mglow{0%,100%{box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 14px rgba(244,213,141,.3)}50%{box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 30px rgba(244,213,141,.6)}}
 .musicbtn.nudge{animation:mnudge 1.6s ease-in-out infinite}
@@ -743,7 +743,7 @@ img{max-width:100%}
 </main>
 <div class="readline" aria-hidden="true"><i id="readLine"></i></div>
 <button class="totop" id="toTop" type="button" aria-label="Back to top"><svg class="ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" class="ring-bg"/><circle cx="26" cy="26" r="24" class="ring-fg" id="toTopRing"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-<button class="musicbtn" id="musicBtn" type="button" aria-pressed="false" aria-label="Play Space D space music"><span class="disc"><svg class="note" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18.5a2.5 2.5 0 1 1-2-2.45V5.5l11-2.5v11.95A2.5 2.5 0 1 1 16 12.5V7.1L9 8.7v9.8z"/></svg><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span><span class="mlabel">Space music</span></button>
+<button class="musicbtn" id="musicBtn" type="button" aria-pressed="false" aria-label="Play Space D space music"><span class="mb-disc"><svg class="mb-note" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18.5a2.5 2.5 0 1 1-2-2.45V5.5l11-2.5v11.95A2.5 2.5 0 1 1 16 12.5V7.1L9 8.7v9.8z"/></svg><span class="mb-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span><span class="mlabel">Space music</span></button>
 <footer>
   <div class="wrap">
     <div style="display:grid;gap:14px"><img src="logo.png" alt="Space D Studios" style="height:72px;width:auto;max-width:100%" loading="lazy">
